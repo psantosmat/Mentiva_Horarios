@@ -3,10 +3,10 @@ Gerador inicial de horários com OR-Tools.
 """
 
 from ortools.sat.python import cp_model
-from ortools.sat.python import cp_model
-
 from solver.modelo import ModeloHorario
 from solver.solucionador import SolucionadorHorario
+from repository.restricao_repository import RestricaoRepository
+
 
 class GeradorHorario:
     """
@@ -100,29 +100,9 @@ class GeradorHorario:
         self.adicionar_restricao_uma_aula_por_horario()
         self.adicionar_restricao_carga_horaria()
         self.adicionar_restricao_maximo_diario()
-        self.adicionar_restricao_pp_professor_base(
-            professor="Wagner",
-            minimo=15,
-            maximo=15
-        )
 
-        self.adicionar_restricao_disponibilidade(
-            professor="Ademildo",
-            horarios_permitidos={
-                ("SEG", 5), ("SEG", 6), ("SEG", 7),
-                ("TER", 5), ("TER", 6), ("TER", 7),
-                ("QUA", 5), ("QUA", 6), ("QUA", 7),
-            }
-        )
+        self.carregar_restricoes()
 
-        self.adicionar_restricao_disponibilidade(
-            professor="Luana",
-            horarios_permitidos={
-                (dia, aula)
-                for dia in self.DIAS
-                for aula in range(5, 8)
-            }
-        )
         self.adicionar_funcao_objetivo()
 
     def resolver(self) -> dict[str, dict[int, str]]:
@@ -133,7 +113,7 @@ class GeradorHorario:
 
         self.solver.parameters.max_time_in_seconds = 60
         self.solver.parameters.num_search_workers = 8
-        self.solver.parameters.log_search_progress = True
+        self.solver.parameters.log_search_progress = False
 
         status = self.solucionador.resolver(
             self.modelo_horario
@@ -200,11 +180,27 @@ class GeradorHorario:
         if self.penalidades:
             self.modelo.minimize(sum(self.penalidades))
 
-    def adicionar_funcao_objetivo(self) -> None:
+    def carregar_restricoes(self) -> None:
         """
-        Define a função objetivo do modelo.
+        Carrega as restrições dos professores.
         """
-        if self.penalidades:
-            self.modelo.minimize(
-                sum(self.penalidades)
-            )
+        from repository.lotacao_repository import LotacaoRepository
+
+        restricoes = LotacaoRepository.listar_restricoes()
+
+        for professor, regras in restricoes.items():
+
+            for regra in regras:
+
+                if regra["tipo"] == "pp_base":
+                    self.adicionar_restricao_pp_professor_base(
+                        professor=professor,
+                        minimo=regra["minimo"],
+                        maximo=regra["maximo"],
+                    )
+
+                elif regra["tipo"] == "disponibilidade":
+                    self.adicionar_restricao_disponibilidade(
+                        professor=professor,
+                        horarios_permitidos=regra["horarios"],
+                    )
