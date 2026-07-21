@@ -1,26 +1,24 @@
 """
-Modelo de Professor.
+Modelo da entidade Professor.
 """
 
+from dataclasses import dataclass
 
-class Professor:
+from .entidade import Entidade
 
-    def __init__(
-        self,
-        nome: str,
-        tipo: str,
-    ) -> None:
 
-        self.nome = nome
-        self.tipo = tipo
+@dataclass(slots=True)
+class Professor(Entidade):
+    """
+    Representa um professor cadastrado no sistema.
+    """
 
-    @property
-    def base(self) -> bool:
-        return self.tipo == "base"
-
-    @property
-    def especialista(self) -> bool:
-        return self.tipo == "especialista"
-
-    def __str__(self) -> str:
-        return self.nome
+    nome: str = ""
+    nome_horario: str = ""
+    matricula: str | None = None
+    carga_horaria: int = 20
+    tipo: str = "Professor base"
+    situacao: str = "Ativo"
+    max_aulas_dia: int = 6
+    ativo: bool = True
+    observacoes: str | None = None

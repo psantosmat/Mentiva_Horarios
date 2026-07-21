@@ -1,0 +1,187 @@
+{
+    "Auxiliadora": {
+        "dias": [
+            "SEG",
+            "QUA",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Mara": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUA",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Cristiana": {
+        "dias": [
+            "SEG",
+            "QUA",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Wagner": {
+        "pp_min": 12,
+        "pp_max": 20,
+        "maximo_dia": 7
+    },
+    "Mareny": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUA",
+            "QUI"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Arielly": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUA",
+            "QUI"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Jair": {
+        "dias": [
+            "TER",
+            "QUA",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Célia": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Mari": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Crispim": {
+        "dias": [
+            "TER",
+            "QUA",
+            "QUI",
+            "SEX"
+        ],
+        "pp_min": 12,
+        "pp_max": 16
+    },
+    "Ademildo": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUA"
+        ],
+        "periodo": "SP"
+    },
+    "Reginaldo": {
+        "dias": [
+            "TER",
+            "QUI",
+            "SEX"
+        ],
+        "periodo": "PP"
+    },
+    "Luana": {
+        "periodo": "SP"
+    },
+    "Judokan": {
+        "segunda": "SP",
+        "terca": "PP_SP",
+        "quarta": "PP_SP",
+        "quinta": "PP"
+    },
+    "Ivan": {
+        "segunda": "PP_SP",
+        "quarta": "PP"
+    },
+    "Ana Paula": {
+        "terca": "PP",
+        "quarta": "PP_SP",
+        "sexta": "SP"
+    },
+    "Mariana": {
+        "dias": [
+            "QUA",
+            "SEX"
+        ]
+    },
+    "Dulcina": {
+        "segunda": "PP",
+        "quarta": "PP",
+        "quinta": "PP"
+    },
+    "Alessandra": {
+        "quarta": false,
+        "periodo": "PP_SP"
+    },
+    "Emilene": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUA",
+            "QUI"
+        ],
+        "periodo": "PP_SP"
+    },
+    "Giselica": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUI",
+            "SEX"
+        ],
+        "periodo": "PP"
+    },
+    "Helena": {
+        "dias": [
+            "SEG",
+            "TER",
+            "QUI"
+        ],
+        "periodo": "PP"
+    },
+    "Laécio": {
+        "segunda": "PP",
+        "terca": "SP",
+        "quarta": "SP",
+        "quinta": "SP",
+        "sexta": "PP"
+    },
+    "Elvis": {
+        "dias": [
+            "SEG",
+            "QUI",
+            "SEX"
+        ],
+        "periodo": "PP"
+    }
+}

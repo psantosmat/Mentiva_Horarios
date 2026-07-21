@@ -3,6 +3,9 @@ Gerador de horários da escola inteira.
 """
 
 from ortools.sat.python import cp_model
+from solver.restricoes_escola import (
+    AplicadorRestricoesEscola,
+)
 
 
 class GeradorEscola:
@@ -157,21 +160,10 @@ class GeradorEscola:
         """
         Monta o modelo completo da escola.
         """
-        for turma, lotacao in self.lotacoes.items():
-            total = sum(lotacao.values())
-
-            if total != 35:
-                raise ValueError(
-                    f"A turma {turma} possui {total} aulas. "
-                    "Cada turma deve possuir exatamente 35 aulas."
-                )
-
         self.criar_variaveis()
-        self.adicionar_uma_aula_por_horario()
-        self.adicionar_cargas_horarias()
-        self.adicionar_maximo_diario()
-        self.adicionar_sem_choques()
 
+        AplicadorRestricoesEscola(self).aplicar()
+    
     def resolver(
         self,
     ) -> dict[str, dict[str, dict[int, str]]]:

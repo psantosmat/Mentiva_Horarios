@@ -1,9 +1,9 @@
 LOTACOES = {
 
     "1A": {
-        "Auxiliadora": 21,
+        "Auxiliadora": 20,
         "Helena": 2,
-        "Alessandra": 2,
+        "Alessandra": 3,
         "Ademildo": 2,
         "Judokan": 2,
         "Ivan": 1,

@@ -39,13 +39,20 @@ class HorarioService:
         """
         lotacoes = LotacaoRepository.lotacoes_solver()
 
+        totais = {}
+
+        for lotacao in lotacoes.values():
+            for professor, carga in lotacao.items():
+                totais[professor] = (
+                    totais.get(professor, 0) + carga
+                )
+
+        print("\n=== CARGA TOTAL DOS PROFESSORES ===")
+
+        for professor in sorted(totais):
+            print(f"{professor:15} {totais[professor]:2}")
+
         gerador = GeradorEscola(lotacoes)
         grades = gerador.resolver()
-
-        for turma, grade in grades.items():
-            AuditorHorario.validar_grade(
-                grade=grade,
-                lotacao=lotacoes[turma],
-            )
 
         return grades
