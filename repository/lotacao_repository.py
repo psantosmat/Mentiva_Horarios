@@ -74,6 +74,43 @@ class LotacaoRepository:
         }
 
     @staticmethod
+    def lotacoes_solver() -> dict[str, dict[str, int]]:
+        """
+        Retorna as lotações de todas as turmas no formato
+        utilizado pelo gerador de horários da escola.
+        """
+        return {
+            turma: dict(professores)
+            for turma, professores in LOTACOES.items()
+        }
+
+    @staticmethod
+    def validar_cargas(
+        quantidade_aulas: int = 35,
+    ) -> None:
+        """
+        Valida a carga horária semanal de todas as turmas.
+        """
+        erros = []
+
+        for turma, professores in LOTACOES.items():
+            total = sum(professores.values())
+
+            if total != quantidade_aulas:
+                erros.append(
+                    f"{turma}: {total} aulas "
+                    f"(esperado: {quantidade_aulas})"
+                )
+
+        if erros:
+            detalhes = "\n".join(erros)
+
+            raise ValueError(
+                "Foram encontradas cargas horárias inválidas:\n"
+                f"{detalhes}"
+            )
+
+    @staticmethod
     def listar_restricoes() -> dict:
         """
         Retorna as restrições individuais de cada professor.

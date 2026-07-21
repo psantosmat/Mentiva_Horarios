@@ -5,6 +5,7 @@ Serviço de geração de horários.
 from repository.lotacao_repository import LotacaoRepository
 from solver.auditor import AuditorHorario
 from solver.gerador import GeradorHorario
+from solver.escola import GeradorEscola
 
 
 class HorarioService:
@@ -30,3 +31,21 @@ class HorarioService:
         )
 
         return grade
+    
+    @staticmethod
+    def gerar_escola():
+        """
+        Gera e audita os horários de toda a escola.
+        """
+        lotacoes = LotacaoRepository.lotacoes_solver()
+
+        gerador = GeradorEscola(lotacoes)
+        grades = gerador.resolver()
+
+        for turma, grade in grades.items():
+            AuditorHorario.validar_grade(
+                grade=grade,
+                lotacao=lotacoes[turma],
+            )
+
+        return grades

@@ -4,7 +4,7 @@ Mentiva Horários
 Sistema de geração automática de horários escolares.
 """
 
-from application.gerar_horario import gerar
+from application.gerar_horario import gerar_escola
 
 
 def exibir_grade(
@@ -12,7 +12,7 @@ def exibir_grade(
     grade: dict[str, dict[int, str]],
 ) -> None:
     """
-    Exibe a grade semanal no terminal.
+    Exibe a grade semanal de uma turma no terminal.
     """
     dias = ["SEG", "TER", "QUA", "QUI", "SEX"]
 
@@ -42,20 +42,28 @@ def exibir_grade(
 
 def main() -> None:
     """
-    Executa uma geração de horário para teste.
+    Gera e exibe os horários de todas as turmas da escola.
     """
-    codigo_turma = "2B"
-
     try:
-        grade = gerar(codigo_turma)
-        exibir_grade(codigo_turma, grade)
+        grades = gerar_escola()
+
+        for codigo_turma in sorted(grades):
+            exibir_grade(
+                codigo_turma,
+                grades[codigo_turma],
+            )
 
         print()
-        print("Grade gerada e auditada com sucesso.")
+        print(
+            f"{len(grades)} grades geradas com sucesso."
+        )
+        print(
+            "Horários gerados sem choques entre professores."
+        )
 
     except ValueError as erro:
         print()
-        print(f"Erro ao gerar horário: {erro}")
+        print(f"Erro ao gerar horários: {erro}")
 
 
 if __name__ == "__main__":

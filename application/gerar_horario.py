@@ -12,3 +12,9 @@ def gerar(codigo_turma: str):
     return HorarioService.gerar_turma(
         codigo_turma
     )
+
+def gerar_escola():
+    """
+    Gera os horários de todas as turmas.
+    """
+    return HorarioService.gerar_escola()
