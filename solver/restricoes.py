@@ -23,12 +23,11 @@ class AplicadorRestricoes:
         self.modelo = gerador.modelo
 
     def aplicar(self) -> None:
-        """
-        Aplica todas as hard constraints do modelo.
-        """
-        self.aplicar_uma_aula_por_horario()
-        self.aplicar_carga_horaria()
-        self.aplicar_maximo_diario()
+        self.gerador.adicionar_uma_aula_por_horario()
+        self.gerador.adicionar_cargas_horarias()
+        self.gerador.adicionar_sem_choques()
+        self.gerador.adicionar_maximo_diario(maximo=6)
+
         self.aplicar_restricoes_cadastradas()
 
     def aplicar_uma_aula_por_horario(self) -> None:
@@ -74,14 +73,31 @@ class AplicadorRestricoes:
         maximo: int = 6,
     ) -> None:
         """
-        Limita a quantidade diária de aulas de cada professor.
+        Limita a quantidade diária de aulas dos professores.
+
+        Professores que possuem máximo diário específico
+        são ignorados aqui, pois recebem sua própria regra.
         """
         if maximo <= 0:
             raise ValueError(
                 "O máximo diário deve ser maior que zero."
             )
 
+        restricoes = RestricaoRepository.listar()
+
+        professores_com_maximo_especifico = {
+            professor
+            for professor, regras in restricoes.items()
+            if any(
+                regra.get("tipo") == "maximo_diario"
+                for regra in regras
+            )
+        }
+
         for professor in self.gerador.lotacao:
+            if professor in professores_com_maximo_especifico:
+                continue
+
             for dia in self.gerador.DIAS:
                 variaveis = [
                     self.gerador.obter_variavel(
@@ -117,9 +133,7 @@ class AplicadorRestricoes:
         professor: str,
         regra: RegraRestricao,
     ) -> None:
-        """
-        Direciona a regra para o método correspondente.
-        """
+
         tipo = regra.get("tipo")
 
         if tipo == "disponibilidade":
@@ -135,32 +149,8 @@ class AplicadorRestricoes:
                 professor,
                 set(horarios),
             )
-            return
 
-        if tipo == "pp_base":
-            minimo = regra.get("minimo", 14)
-            maximo = regra.get("maximo", 16)
-
-            self.aplicar_pp_base(
-                professor,
-                minimo,
-                maximo,
-            )
-            return
-
-        if tipo == "maximo_diario":
-            maximo = regra.get("maximo", 6)
-
-            self.aplicar_maximo_diario_professor(
-                professor,
-                maximo,
-            )
-            return
-
-        raise ValueError(
-            f"Tipo de restrição desconhecido para "
-            f"{professor}: {tipo}."
-        )
+        return
 
     def aplicar_disponibilidade(
         self,

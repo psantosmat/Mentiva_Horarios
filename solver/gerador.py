@@ -1,11 +1,14 @@
 """
-Gerador inicial de horários com OR-Tools.
+Gerador de horários com OR-Tools.
 """
 
 from ortools.sat.python import cp_model
+
 from solver.modelo import ModeloHorario
+from solver.objetivo import FuncaoObjetivo
+from solver.penalidades import AplicadorPenalidades
+from solver.restricoes import AplicadorRestricoes
 from solver.solucionador import SolucionadorHorario
-from repository.restricao_repository import RestricaoRepository
 
 
 class GeradorHorario:
@@ -28,84 +31,97 @@ class GeradorHorario:
         self.modelo = self.modelo_horario.modelo
         self.solver = self.solucionador.solver
 
-        self.variaveis = {}
-        self.penalidades = []
+        self.variaveis: dict[
+            tuple[str, str, int],
+            cp_model.IntVar,
+        ] = {}
 
+        self.penalidades: list[cp_model.LinearExpr] = []
 
     def criar_variaveis(self) -> None:
         """
-        Cria uma variável booleana para cada professor, dia e aula.
+        Cria uma variável booleana para cada professor,
+        dia e aula.
         """
         for professor in self.lotacao:
             for dia in self.DIAS:
                 for aula in self.AULAS:
-                    chave = (professor, dia, aula)
+                    chave = (
+                        professor,
+                        dia,
+                        aula,
+                    )
 
                     self.variaveis[chave] = self.modelo.new_bool_var(
                         f"{professor}_{dia}_{aula}"
                     )
 
-    def adicionar_restricao_uma_aula_por_horario(self) -> None:
+    def obter_variavel(
+        self,
+        professor: str,
+        dia: str,
+        aula: int,
+    ) -> cp_model.IntVar:
         """
-        Garante exatamente um professor em cada horário da turma.
+        Retorna a variável associada ao professor,
+        dia e aula.
         """
-        for dia in self.DIAS:
-            for aula in self.AULAS:
-                self.modelo.add_exactly_one(
-                    self.variaveis[(professor, dia, aula)]
-                    for professor in self.lotacao
-                )
+        chave = (
+            professor,
+            dia,
+            aula,
+        )
 
-    def adicionar_restricao_carga_horaria(self) -> None:
-        """
-        Garante a carga semanal exata de cada professor.
-        """
-        for professor, quantidade in self.lotacao.items():
-            self.modelo.add(
-                sum(
-                    self.variaveis[(professor, dia, aula)]
-                    for dia in self.DIAS
-                    for aula in self.AULAS
-                )
-                == quantidade
+        if chave not in self.variaveis:
+            raise KeyError(
+                "Variável não encontrada para " f"{professor}, {dia}, aula {aula}."
             )
 
-    def adicionar_restricao_maximo_diario(
-        self,
-        maximo: int = 6
-    ) -> None:
+        return self.variaveis[chave]
+
+    def validar_lotacao(self) -> None:
         """
-        Limita a quantidade diária de aulas de cada professor.
+        Valida a carga horária total da turma.
         """
-        for professor in self.lotacao:
-            for dia in self.DIAS:
-                self.modelo.add(
-                    sum(
-                        self.variaveis[(professor, dia, aula)]
-                        for aula in self.AULAS
-                    )
-                    <= maximo
-                )
+        total_cargas = sum(self.lotacao.values())
+        total_horarios = len(self.DIAS) * len(self.AULAS)
+
+        print(f"Total das cargas: {total_cargas}")
+        print("Total de horários da turma: " f"{total_horarios}")
+
+        if total_cargas != total_horarios:
+            raise ValueError(
+                f"A turma possui {total_horarios} horários, "
+                f"mas as cargas somam {total_cargas}."
+            )
+
+        for professor, carga in self.lotacao.items():
+            if carga <= 0:
+                raise ValueError(f"A carga de {professor} deve ser " "maior que zero.")
 
     def montar_modelo(self) -> None:
         """
-        Cria o modelo inicial completo.
+        Cria o modelo completo.
         """
-        if sum(self.lotacao.values()) != 35:
-            raise ValueError(
-                "A lotação da turma deve totalizar exatamente 35 aulas."
-            )
-
+        self.validar_lotacao()
         self.criar_variaveis()
-        self.adicionar_restricao_uma_aula_por_horario()
-        self.adicionar_restricao_carga_horaria()
-        self.adicionar_restricao_maximo_diario()
 
-        self.carregar_restricoes()
+        aplicador_restricoes = AplicadorRestricoes(self)
+        aplicador_restricoes.aplicar()
 
-        self.adicionar_funcao_objetivo()
+        objetivo = FuncaoObjetivo(self)
 
-    def resolver(self) -> dict[str, dict[int, str]]:
+        aplicador_penalidades = AplicadorPenalidades(
+            self,
+            objetivo,
+        )
+        aplicador_penalidades.aplicar()
+
+        objetivo.aplicar()
+
+    def resolver(
+        self,
+    ) -> dict[str, dict[int, str]]:
         """
         Resolve o modelo e retorna a grade semanal.
         """
@@ -115,8 +131,12 @@ class GeradorHorario:
         self.solver.parameters.num_search_workers = 8
         self.solver.parameters.log_search_progress = False
 
-        status = self.solucionador.resolver(
-            self.modelo_horario
+        status = self.solucionador.resolver(self.modelo_horario)
+
+        print("\nRESULTADO DO SOLVER")
+        print(
+            "Status:",
+            self.solver.status_name(status),
         )
 
         if status not in (
@@ -132,75 +152,14 @@ class GeradorHorario:
 
             for aula in self.AULAS:
                 for professor in self.lotacao:
-                    variavel = self.variaveis[(professor, dia, aula)]
+                    variavel = self.obter_variavel(
+                        professor,
+                        dia,
+                        aula,
+                    )
 
                     if self.solver.value(variavel):
                         grade[dia][aula] = professor
                         break
 
         return grade
-
-    def adicionar_restricao_disponibilidade(
-            self,
-            professor: str,
-            horarios_permitidos: set[tuple[str, int]]
-    ) -> None:
-        """
-        Permite o professor somente nos horários informados.
-        """
-        for dia in self.DIAS:
-            for aula in self.AULAS:
-                if (dia, aula) not in horarios_permitidos:
-                    self.modelo.add(
-                        self.variaveis[(professor, dia, aula)] == 0
-                    )
-
-    def adicionar_restricao_pp_professor_base(
-            self,
-            professor: str,
-            minimo: int = 14,
-            maximo: int = 16
-    ) -> None:
-        """
-        Define a quantidade de aulas do professor base no PP.
-        """
-        aulas_pp = sum(
-            self.variaveis[(professor, dia, aula)]
-            for dia in self.DIAS
-            for aula in range(1, 5)
-        )
-
-        self.modelo.add(aulas_pp >= minimo)
-        self.modelo.add(aulas_pp <= maximo)
-
-    def adicionar_funcao_objetivo(self) -> None:
-        """
-        Define a função objetivo do modelo.
-        """
-        if self.penalidades:
-            self.modelo.minimize(sum(self.penalidades))
-
-    def carregar_restricoes(self) -> None:
-        """
-        Carrega as restrições dos professores.
-        """
-        from repository.lotacao_repository import LotacaoRepository
-
-        restricoes = LotacaoRepository.listar_restricoes()
-
-        for professor, regras in restricoes.items():
-
-            for regra in regras:
-
-                if regra["tipo"] == "pp_base":
-                    self.adicionar_restricao_pp_professor_base(
-                        professor=professor,
-                        minimo=regra["minimo"],
-                        maximo=regra["maximo"],
-                    )
-
-                elif regra["tipo"] == "disponibilidade":
-                    self.adicionar_restricao_disponibilidade(
-                        professor=professor,
-                        horarios_permitidos=regra["horarios"],
-                    )

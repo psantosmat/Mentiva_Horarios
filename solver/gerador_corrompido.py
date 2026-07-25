@@ -48,17 +48,17 @@ class GeradorHorario:
         self.penalidades: list[cp_model.LinearExpr] = []
 
         def criar_variaveis(self) -> None:
-        """
-        Cria uma variável booleana para cada professor, dia e aula.
-        """
-        for professor in self.lotacao:
-            for dia in self.DIAS:
-                for aula in self.AULAS:
-                    chave = (professor, dia, aula)
+            """
+            Cria uma variável booleana para cada professor, dia e aula.
+            """
+            for professor in self.lotacao:
+                for dia in self.DIAS:
+                    for aula in self.AULAS:
+                        chave = (professor, dia, aula)
 
-                    self.variaveis[chave] = self.modelo.new_bool_var(
-                        f"{professor}_{dia}_{aula}"
-                    )
+                        self.variaveis[chave] = self.modelo.new_bool_var(
+                            f"{professor}_{dia}_{aula}"
+                        )
 
     def obter_variavel(
         self,
@@ -88,17 +88,26 @@ class GeradorHorario:
         Garante a carga semanal exata de cada professor.
         """
         for professor, quantidade in self.lotacao.items():
+            self.modelo.add(
+                sum(
+                    self.variaveis[(professor, dia, aula)]
+                    for dia in self.DIAS
+                    for aula in self.AULAS
+                )
+                == quantidade
+            )
+
     def obter_variavel(
-    self,
-    professor: str,
-    dia: str,
-    aula: int,
-) -> cp_model.IntVar:
-    """
-    Retorna a variável do modelo associada ao professor,
-    dia e aula.
-    """
-    return self.variaveis[(professor, dia, aula)]
+        self,
+        professor: str,
+        dia: str,
+        aula: int,
+    ) -> cp_model.IntVar:
+        """
+        Retorna a variável do modelo associada ao professor,
+        dia e aula.
+        """
+        return self.variaveis[(professor, dia, aula)]
 
     def adicionar_restricao_uma_aula_por_horario(self) -> None:
         """
@@ -213,29 +222,29 @@ class GeradorHorario:
         }
 
     def _aplicar_restricao_disponibilidade(
-    self,
-    professor: str,
-    regra: RegraRestricao,
-) -> None:
-    """
-    Aplica uma restrição de disponibilidade.
-    """
-    horarios = regra.get("horarios")
+        self,
+        professor: str,
+        regra: RegraRestricao,
+    ) -> None:
+        """
+        Aplica uma restrição de disponibilidade.
+        """
+        horarios = regra.get("horarios")
 
-    if horarios is None:
-        raise ValueError(
-            f"A disponibilidade de {professor} não possui horários."
+        if horarios is None:
+            raise ValueError(
+                f"A disponibilidade de {professor} não possui horários."
+            )
+
+        horarios_permitidos = {
+            (dia, aula)
+            for dia, aula in horarios
+        }
+
+        self.adicionar_restricao_disponibilidade(
+            professor,
+            horarios_permitidos,
         )
-
-    horarios_permitidos = {
-        (dia, aula)
-        for dia, aula in horarios
-    }
-
-    self.adicionar_restricao_disponibilidade(
-        professor,
-        horarios_permitidos,
-    )
 
     def _aplicar_restricao_disponibilidade(
         self,
@@ -295,28 +304,28 @@ class GeradorHorario:
             self.modelo.minimize(sum(self.penalidades))
 
     def montar_modelo(self) -> None:
-    """
-    Cria o modelo completo.
-    """
-    if sum(self.lotacao.values()) != 35:
-        raise ValueError(
-            "A lotação da turma deve totalizar exatamente 35 aulas."
+        """
+        Cria o modelo completo.
+        """
+        if sum(self.lotacao.values()) != 35:
+            raise ValueError(
+                "A lotação da turma deve totalizar exatamente 35 aulas."
+            )
+
+        self.criar_variaveis()
+
+        restricoes = AplicadorRestricoes(self)
+        restricoes.aplicar()
+
+        objetivo = FuncaoObjetivo(self)
+
+        penalidades = AplicadorPenalidades(
+            self,
+            objetivo,
         )
+        penalidades.aplicar()
 
-    self.criar_variaveis()
-
-    restricoes = AplicadorRestricoes(self)
-    restricoes.aplicar()
-
-    objetivo = FuncaoObjetivo(self)
-
-    penalidades = AplicadorPenalidades(
-        self,
-        objetivo,
-    )
-    penalidades.aplicar()
-
-    objetivo.aplicar()
+        objetivo.aplicar()
 
 
     def resolver(self) -> dict[str, dict[int, str]]:

@@ -26,47 +26,49 @@ class AplicadorRestricoesEscola:
         self.modelo = gerador.modelo
 
     def aplicar(self) -> None:
-        """
-        Aplica as restrições da escola.
-        """
         self.gerador.adicionar_uma_aula_por_horario()
         self.gerador.adicionar_cargas_horarias()
+        self.gerador.adicionar_sem_choques()
+        self.gerador.adicionar_maximo_diario(maximo=6)
 
         self.aplicar_restricoes_cadastradas()
 
-    def aplicar_restricoes_cadastradas(self) -> None:
+    def aplicar_restricoes_cadastradas(
+        self,
+        tipos: set[str] | None = None,
+    ) -> None:
         restricoes = RestricaoRepository.listar()
 
-        professores_teste = [
-            "Auxiliadora",
-            "Mara",
-            "Cristiana",
-            "Wagner",
-            "Mareny",
-            "Arielly",
-            "Jair",
-            "Célia",
-            "Mari",
-            "Crispim",
-            "Ademildo",
-            "Alessandra",
-            "Ana Paula",
-            "Dulcina",
-            "Elvis",
-            "Emilene",
-            "Gisélica",
-        ]
+        for professor, regras in restricoes.items():
+            # Ignora professores que não participam das
+            # lotações carregadas neste modelo.
+            if not self.professor_esta_lotado(professor):
+                continue
 
-        for professor in professores_teste:
-            for regra in restricoes.get(professor, []):
-                self._aplicar_regra(professor, regra)
+            # Usado pelo diagnóstico progressivo para aplicar
+            # apenas os professores selecionados.
+            if (
+                self.gerador.professores_restritos is not None
+                and professor
+                not in self.gerador.professores_restritos
+            ):
+                continue
 
-        # Teste apenas uma regra da Helena
+            for regra in regras:
+                tipo = regra.get("tipo")
 
-        regras_helena = restricoes.get("Helena", [])
+                if tipos is not None and tipo not in tipos:
+                    continue
 
-        for regra in regras_helena:
-            print("REGRA HELENA:", regra)
+                print(
+                    f"Aplicando: {professor} -> {tipo}"
+                )
+
+                self._aplicar_regra(
+                    professor,
+                    regra,
+            )
+
 
     def professor_esta_lotado(
         self,
@@ -180,6 +182,20 @@ class AplicadorRestricoesEscola:
         A regra é aplicada em todas as turmas nas quais
         o professor possui lotação.
         """
+        total_disponivel = len(horarios_permitidos)
+
+        carga_total = sum(
+            lotacao.get(professor, 0)
+            for lotacao in self.gerador.lotacoes.values()
+        )
+
+        print(
+            f"{professor:15} "
+            f"Carga={carga_total:2}  "
+            f"Horários disponíveis={total_disponivel}"
+        )
+
+
         for turma, lotacao in self.gerador.lotacoes.items():
             if professor not in lotacao:
                 continue
@@ -203,10 +219,10 @@ class AplicadorRestricoesEscola:
                     )
 
     def aplicar_pp_base(
-        self,
-        professor: str,
-        minimo: int,
-        maximo: int,
+            self,
+            professor: str,
+            minimo: int,
+            maximo: int,
     ) -> None:
         """
         Define a quantidade de aulas do professor-base no PP.
@@ -227,6 +243,17 @@ class AplicadorRestricoesEscola:
             )
 
         turma_base = self.obter_turma_base(professor)
+
+        carga_base = self.gerador.lotacoes[
+            turma_base
+        ][professor]
+
+        # Em diagnósticos com apenas uma turma, um professor pode
+        # aparecer somente com uma carga complementar. Nesse caso,
+        # essa turma não deve ser tratada como sua turma-base.
+        if carga_base < minimo:
+            return
+
 
         carga_base = self.gerador.lotacoes[
             turma_base

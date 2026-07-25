@@ -36,7 +36,7 @@ class RestricaoRepository:
 
     @staticmethod
     def pp_base(
-        minimo: int = 14,
+        minimo: int = 12,
         maximo: int = 16,
     ) -> Restricao:
         """
@@ -96,13 +96,24 @@ class RestricaoRepository:
         """
         Retorna as aulas correspondentes ao período informado.
         """
-        if periodo == "PP":
+
+        if periodo is None:
+            return cls.TODAS_AULAS
+
+        periodo_normalizado = periodo.upper()
+
+        if periodo_normalizado == "PP":
             return cls.AULAS_PP
 
-        if periodo == "SP":
+        if periodo_normalizado == "SP":
             return cls.AULAS_SP
 
-        if periodo in ("PP_SP", None):
+        if periodo_normalizado in (
+            "PP_SP",
+            "TODAS",
+            "INTEGRAL",
+            "DIA_TODO",
+        ):
             return cls.TODAS_AULAS
 
         raise ValueError(

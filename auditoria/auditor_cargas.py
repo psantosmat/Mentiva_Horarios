@@ -1,83 +1,78 @@
 """
-Auditoria das cargas horárias da escola.
+Auditoria das cargas horárias.
 """
 
-from collections import defaultdict
+from auditoria.base import AuditorBase
+from auditoria.modelos import AuditoriaResultado
 
 
-class AuditorCargas:
+class AuditorCarga(AuditorBase):
     """
-    Realiza a auditoria das lotações oficiais.
+    Verifica a consistência das cargas horárias.
     """
 
-    CARGA_TURMA = 35
+    @property
+    def nome(self) -> str:
+        return "Carga"
 
-    @classmethod
-    def auditar(cls, lotacoes):
-        """
-        Audita as lotações da escola.
+    def auditar(self) -> AuditoriaResultado:
+        resultado = AuditoriaResultado(self.nome)
 
-        Retorna um dicionário contendo:
-            sucesso
-            erros
-            avisos
-            dados
-        """
+        lotacoes = self.contexto.lotacoes
 
-        erros = []
-        avisos = []
+        if not lotacoes:
+            resultado.adicionar_erro(
+                "Lotações não encontradas",
+                ("Nenhuma lotação foi informada para " "a auditoria."),
+            )
+            return resultado
 
-        carga_professores = defaultdict(int)
+        aulas_por_turma = int(
+            self.contexto.parametros.get(
+                "aulas_por_turma",
+                35,
+            )
+        )
 
         total_aulas = 0
+        cargas_professores: dict[str, int] = {}
 
-        # -----------------------------------
-        # Auditoria das turmas
-        # -----------------------------------
+        for turma, professores in lotacoes.items():
+            carga_turma = sum(int(carga) for carga in professores.values())
 
-        for turma, lotacao in lotacoes.items():
-
-            carga_turma = sum(lotacao.values())
+            resultado.dados[turma] = {
+                "carga": carga_turma,
+                "esperado": aulas_por_turma,
+            }
 
             total_aulas += carga_turma
 
-            if carga_turma != cls.CARGA_TURMA:
-                erros.append(
+            if carga_turma != aulas_por_turma:
+                resultado.adicionar_erro(
+                    "Carga da turma",
                     (
-                        f"Turma {turma}: "
-                        f"{carga_turma} aulas "
-                        f"(esperado {cls.CARGA_TURMA})."
-                    )
+                        f"A turma '{turma}' possui "
+                        f"{carga_turma} aulas. "
+                        f"O esperado é "
+                        f"{aulas_por_turma}."
+                    ),
                 )
 
-            for professor, carga in lotacao.items():
-                carga_professores[professor] += carga
+            for professor, carga in professores.items():
+                cargas_professores[professor] = cargas_professores.get(
+                    professor,
+                    0,
+                ) + int(carga)
 
-        # -----------------------------------
-        # Total geral
-        # -----------------------------------
+        resultado.dados["total_aulas"] = total_aulas
+        resultado.dados["cargas_professores"] = cargas_professores
 
-        if len(lotacoes) != 10:
-            erros.append(
-                f"Foram encontradas {len(lotacoes)} turmas "
-                "(esperado 10)."
-            )
+        resultado.adicionar_info(("Total de aulas cadastradas: " f"{total_aulas}."))
 
-        if total_aulas != 350:
-            erros.append(
-                f"Total de aulas = {total_aulas} "
-                "(esperado 350)."
-            )
+        resultado.adicionar_info(("Total de turmas auditadas: " f"{len(lotacoes)}."))
 
-        return {
-            "sucesso": len(erros) == 0,
-            "erros": erros,
-            "avisos": avisos,
-            "dados": {
-                "turmas": len(lotacoes),
-                "aulas": total_aulas,
-                "professores": dict(
-                    sorted(carga_professores.items())
-                ),
-            },
-        }
+        resultado.adicionar_info(
+            ("Total de professores com carga: " f"{len(cargas_professores)}.")
+        )
+
+        return resultado

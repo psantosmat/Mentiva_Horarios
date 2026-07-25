@@ -6,6 +6,7 @@ from ortools.sat.python import cp_model
 from solver.restricoes_escola import (
     AplicadorRestricoesEscola,
 )
+from repository.restricao_repository import RestricaoRepository
 
 
 class GeradorEscola:
@@ -19,8 +20,11 @@ class GeradorEscola:
     def __init__(
         self,
         lotacoes: dict[str, dict[str, int]],
+        professores_restritos: set[str] | None = None,
     ) -> None:
         self.lotacoes = lotacoes
+        self.professores_restritos = professores_restritos
+
         self.modelo = cp_model.CpModel()
         self.solver = cp_model.CpSolver()
 
@@ -172,18 +176,46 @@ class GeradorEscola:
         """
         self.montar_modelo()
 
-        self.solver.parameters.max_time_in_seconds = 60
+        self.solver.parameters.max_time_in_seconds = 180
         self.solver.parameters.num_search_workers = 8
         self.solver.parameters.log_search_progress = False
 
         status = self.solver.solve(self.modelo)
+
+        nome_status = self.solver.status_name(status)
+
+        print()
+        print("=" * 60)
+        print("RESULTADO DO SOLVER")
+        print("=" * 60)
+        print(f"Status: {nome_status}")
+        print(f"Tempo: {self.solver.wall_time:.2f} segundos")
+        print(f"Conflitos: {self.solver.num_conflicts}")
+        print(f"Ramificações: {self.solver.num_branches}")
+        print("=" * 60)
+
+        if status == cp_model.INFEASIBLE:
+            raise ValueError(
+                "O modelo foi considerado INVIÁVEL pelo solver."
+            )
+
+        if status == cp_model.MODEL_INVALID:
+            raise ValueError(
+                "O modelo matemático foi considerado inválido."
+            )
+
+        if status == cp_model.UNKNOWN:
+            raise ValueError(
+                "O solver atingiu o limite de tempo sem encontrar "
+                "uma solução e sem provar que o modelo é inviável."
+            )
 
         if status not in (
             cp_model.OPTIMAL,
             cp_model.FEASIBLE,
         ):
             raise ValueError(
-                "Nenhuma grade válida foi encontrada para a escola."
+                f"O solver terminou com o status {nome_status}."
             )
 
         grades: dict[
@@ -213,3 +245,70 @@ class GeradorEscola:
                             break
 
         return grades
+    
+
+    @classmethod
+    def diagnosticar_restricoes(
+        cls,
+        lotacoes: dict[str, dict[str, int]],
+    ) -> None:
+        """
+        Adiciona progressivamente as restrições dos professores,
+        reconstruindo o modelo a cada teste.
+        """
+        restricoes = RestricaoRepository.listar()
+        professores_ativos: set[str] = set()
+
+        print()
+        print("=" * 64)
+        print("DIAGNÓSTICO PROGRESSIVO DAS RESTRIÇÕES")
+        print("=" * 64)
+
+        for professor in restricoes:
+            professores_ativos.add(professor)
+
+            gerador = cls(
+                lotacoes=lotacoes,
+                professores_restritos=set(professores_ativos),
+            )
+
+            gerador.montar_modelo()
+
+            gerador.solver.parameters.max_time_in_seconds = 30
+            gerador.solver.parameters.num_search_workers = 8
+            gerador.solver.parameters.log_search_progress = False
+
+            status = gerador.solver.solve(
+                gerador.modelo
+            )
+
+            nome_status = gerador.solver.status_name(
+                status
+            )
+
+            if status in (
+                cp_model.OPTIMAL,
+                cp_model.FEASIBLE,
+            ):
+                simbolo = "✓"
+            else:
+                simbolo = "✗"
+
+            print(
+                f"{simbolo} Após adicionar {professor:<15} "
+                f"Status: {nome_status}"
+            )
+
+            if status == cp_model.INFEASIBLE:
+                print()
+                print(
+                    "A inviabilidade surgiu ao acrescentar "
+                    f"as restrições de {professor}."
+                )
+                print(
+                    "Isso pode representar conflito com uma "
+                    "das restrições aplicadas anteriormente."
+                )
+                break
+
+        print("=" * 64)

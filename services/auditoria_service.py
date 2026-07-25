@@ -181,6 +181,12 @@ class AuditoriaService:
             resultado,
         )
 
+        cls._auditar_lotacoes(
+            grades,
+            lotacoes,
+            resultado,   
+        )
+
         cls._auditar_choques(
             grades,
             resultado,
@@ -349,9 +355,7 @@ class AuditoriaService:
         encontrou_erro = False
 
         for turma, lotacao in lotacoes.items():
-            grade = grades.get(
-                turma
-            )
+            grade = grades.get(turma)
 
             if grade is None:
                 continue
@@ -365,13 +369,8 @@ class AuditoriaService:
                 ).values()
             )
 
-            professores_esperados = set(
-                lotacao
-            )
-
-            professores_encontrados = set(
-                contagem
-            )
+            professores_esperados = set(lotacao)
+            professores_encontrados = set(contagem)
 
             professores_inesperados = (
                 professores_encontrados
@@ -389,9 +388,8 @@ class AuditoriaService:
                     "nessa turma."
                 )
 
-            for professor, carga_esperada in (
-                lotacao.items()
-            ):
+            for professor, carga_esperada in lotacao.items():
+
                 carga_encontrada = contagem.get(
                     professor,
                     0,
@@ -416,6 +414,18 @@ class AuditoriaService:
             resultado.adicionar_verificacao(
                 "As cargas horárias por turma estão corretas."
             )
+
+    @classmethod
+    def _auditar_lotacoes(
+        cls,
+        grades: GradesEscola,
+        lotacoes: LotacoesEscola,
+        resultado: ResultadoAuditoria,
+    ) -> None:
+        """
+        Auditoria das lotações oficiais.
+        """
+        pass       
 
     @classmethod
     def _auditar_choques(
@@ -549,6 +559,28 @@ class AuditoriaService:
             )
 
     @classmethod
+    def _obter_turma_base(
+        cls,
+        professor: str,
+        lotacoes: LotacoesEscola,
+    ) -> str | None:
+        """
+        Localiza a turma em que o professor possui
+        a maior carga horária.
+        """
+        turma_base = None
+        maior_carga = 0
+
+        for turma, professores in lotacoes.items():
+            carga = professores.get(professor, 0)
+
+            if carga > maior_carga:
+                maior_carga = carga
+                turma_base = turma
+
+        return turma_base
+
+    @classmethod
     def _auditar_pp_base(
         cls,
         grades: GradesEscola,
@@ -556,13 +588,78 @@ class AuditoriaService:
         resultado: ResultadoAuditoria,
     ) -> None:
         """
-        Confere o mínimo e o máximo de aulas no PP.
+        Confere o mínimo e o máximo de aulas no PP
+        somente na turma-base do professor.
         """
         encontrou_erro = False
 
-        restricoes = (
-            RestricaoRepository.listar()
-        )
+        restricoes = RestricaoRepository.listar()
+
+        for professor, regras in restricoes.items():
+            if not cls._professor_esta_lotado(
+                professor,
+                lotacoes,
+            ):
+                continue
+
+            turma_base = cls._obter_turma_base(
+                professor,
+                lotacoes,
+            )
+
+            if turma_base is None:
+                continue
+
+            carga_base = lotacoes[turma_base].get(
+                professor,
+                0,
+            )
+
+            for regra in regras:
+                if regra.get("tipo") != "pp_base":
+                    continue
+
+                minimo = int(
+                    regra.get(
+                        "minimo",
+                        14,
+                    )
+                )
+
+                maximo = int(
+                    regra.get(
+                        "maximo",
+                        16,
+                    )
+                )
+
+                # Não aplica PP base em lotações isoladas.
+                if carga_base < minimo:
+                    continue
+                quantidade_pp = sum(
+                    1
+                    for aulas_do_dia in grades.get(
+                        turma_base,
+                        {},
+                    ).values()
+                    for aula, professor_aula in aulas_do_dia.items()
+                    if professor_aula == professor
+                    and aula in cls.AULAS_PP
+)
+
+                if minimo <= quantidade_pp <= maximo:
+                    continue
+
+                encontrou_erro = True
+
+                resultado.adicionar_erro(
+                    f"PP base: {professor} possui "
+                    f"{quantidade_pp} aulas no PP na turma "
+                    f"{turma_base}, mas deveria possuir "
+                    f"entre {minimo} e {maximo}."
+                )
+
+        
 
         for professor, regras in restricoes.items():
             if not cls._professor_esta_lotado(
@@ -610,9 +707,9 @@ class AuditoriaService:
 
                 resultado.adicionar_erro(
                     f"PP base: {professor} possui "
-                    f"{quantidade_pp} aulas no PP, mas "
-                    f"deveria possuir entre {minimo} "
-                    f"e {maximo}."
+                    f"{quantidade_pp} aulas no PP na turma "
+                    f"{turma_base}, mas deveria possuir "
+                    f"entre {minimo} e {maximo}."
                 )
 
         if not encontrou_erro:
@@ -629,65 +726,66 @@ class AuditoriaService:
         resultado: ResultadoAuditoria,
     ) -> None:
         """
-        Confere os limites diários específicos.
+        Confere o limite diário de todos os professores.
+
+        Regra padrão:
+            máximo de 6 aulas por dia.
+
+        Exceções:
+            utilizam o valor cadastrado na restrição
+            "maximo_diario".
         """
         encontrou_erro = False
 
-        restricoes = (
-            RestricaoRepository.listar()
-        )
+        restricoes = RestricaoRepository.listar()
 
-        for professor, regras in restricoes.items():
-            if not cls._professor_esta_lotado(
-                professor,
-                lotacoes,
-            ):
-                continue
+        professores = {
+            professor
+            for lotacao in lotacoes.values()
+            for professor in lotacao
+        }
 
-            for regra in regras:
-                if (
-                    regra.get("tipo")
-                    != "maximo_diario"
-                ):
+        for professor in sorted(professores):
+
+            maximo = 6
+
+            for regra in restricoes.get(professor, []):
+                if regra.get("tipo") == "maximo_diario":
+                    maximo = int(
+                        regra.get("maximo", 6)
+                    )
+                    break
+
+            contagem_dia = Counter(
+                dia
+                for _, dia, _
+                in cls._ocupacoes_professor(
+                    professor,
+                    grades,
+                )
+            )
+
+            for dia in cls.DIAS:
+
+                quantidade = contagem_dia.get(
+                    dia,
+                    0,
+                )
+
+                if quantidade <= maximo:
                     continue
 
-                maximo = int(
-                    regra.get(
-                        "maximo",
-                        6,
-                    )
+                encontrou_erro = True
+
+                resultado.adicionar_erro(
+                    f"Máximo diário: {professor} possui "
+                    f"{quantidade} aulas em {dia}, "
+                    f"mas o limite é {maximo}."
                 )
-
-                contagem_dia = Counter(
-                    dia
-                    for _, dia, _
-                    in cls._ocupacoes_professor(
-                        professor,
-                        grades,
-                    )
-                )
-
-                for dia in cls.DIAS:
-                    quantidade = contagem_dia.get(
-                        dia,
-                        0,
-                    )
-
-                    if quantidade <= maximo:
-                        continue
-
-                    encontrou_erro = True
-
-                    resultado.adicionar_erro(
-                        f"Máximo diário: {professor} possui "
-                        f"{quantidade} aulas em {dia}, mas "
-                        f"o limite é {maximo}."
-                    )
 
         if not encontrou_erro:
             resultado.adicionar_verificacao(
-                "Os limites diários específicos foram "
-                "respeitados."
+                "Os limites diários dos professores foram respeitados."
             )
 
     @classmethod
@@ -801,4 +899,66 @@ class AuditoriaService:
         return any(
             professor in lotacao
             for lotacao in lotacoes.values()
+        )
+
+def _auditar_lotacoes(
+    self,
+    grades,
+    lotacoes,
+    resultado,
+):
+    """
+    Confere se cada professor recebeu exatamente a
+    quantidade de aulas prevista na lotação oficial
+    de cada turma.
+    """
+    from collections import Counter
+
+    for turma, grade in grades.items():
+
+        previsto = lotacoes[turma]
+        encontrado = Counter()
+
+        for dia in self.DIAS:
+            for aula in self.AULAS:
+                professor = grade[dia][aula]
+                encontrado[professor] += 1
+
+        # Professores esperados
+        for professor, carga in previsto.items():
+
+            recebido = encontrado.get(
+                professor,
+                0,
+            )
+
+            if recebido != carga:
+                resultado.erros.append(
+                    (
+                        f"Lotação: turma {turma}, "
+                        f"{professor} recebeu "
+                        f"{recebido} aulas, "
+                        f"esperado {carga}."
+                    )
+                )
+
+        # Professores não previstos
+        for professor in encontrado:
+
+            if professor not in previsto:
+                resultado.erros.append(
+                    (
+                        f"Lotação: turma {turma} "
+                        f"possui professor "
+                        f"{professor} "
+                        f"não cadastrado."
+                    )
+                )
+
+    if not any(
+        erro.startswith("Lotação:")
+        for erro in resultado.erros
+    ):
+        resultado.sucessos.append(
+            "Todas as lotações oficiais foram respeitadas."
         )

@@ -2,15 +2,20 @@
 Serviço de geração de horários.
 """
 
+from auditoria import (
+    AuditorViabilidade,
+    ContextoAuditoria,
+)
 from repository.lotacao_repository import LotacaoRepository
+from services.auditoria_service import AuditoriaService
 from solver.auditor import AuditorHorario
-from solver.gerador import GeradorHorario
 from solver.escola import GeradorEscola
+from solver.gerador import GeradorHorario
 
 
 class HorarioService:
     """
-    Coordena a geração e a auditoria do horário.
+    Coordena a geração e a auditoria dos horários.
     """
 
     @staticmethod
@@ -18,9 +23,7 @@ class HorarioService:
         """
         Gera e audita o horário de uma turma.
         """
-        lotacao = LotacaoRepository.lotacao_solver(
-            codigo_turma
-        )
+        lotacao = LotacaoRepository.lotacao_solver(codigo_turma)
 
         gerador = GeradorHorario(lotacao)
         grade = gerador.resolver()
@@ -31,28 +34,137 @@ class HorarioService:
         )
 
         return grade
-    
+
     @staticmethod
     def gerar_escola():
         """
         Gera e audita os horários de toda a escola.
         """
+        print(">>> HORÁRIO SERVICE EXECUTADO <<<")
+
         lotacoes = LotacaoRepository.lotacoes_solver()
 
-        totais = {}
+        HorarioService._executar_auditoria_viabilidade(
+            lotacoes
+        )
 
-        for lotacao in lotacoes.values():
-            for professor, carga in lotacao.items():
-                totais[professor] = (
-                    totais.get(professor, 0) + carga
-                )
+        HorarioService._imprimir_cargas_professores(
+            lotacoes
+        )
 
-        print("\n=== CARGA TOTAL DOS PROFESSORES ===")
+        HorarioService._diagnosticar_turmas(
+            lotacoes
+        )
 
-        for professor in sorted(totais):
-            print(f"{professor:15} {totais[professor]:2}")
+        GeradorEscola.diagnosticar_restricoes(
+            lotacoes
+        )
 
         gerador = GeradorEscola(lotacoes)
         grades = gerador.resolver()
 
+        resultado = AuditoriaService.auditar(
+            grades,
+            lotacoes,
+        )
+
+        print(">>> AUDITORIA DA GRADE EXECUTADA <<<")
+        print(resultado.gerar_relatorio())
+
+        if not resultado.sucesso:
+            raise ValueError(
+                "A grade foi reprovada na auditoria."
+            )
+
         return grades
+
+    @staticmethod
+    def _executar_auditoria_viabilidade(
+        lotacoes: dict,
+    ) -> None:
+        """
+        Executa a auditoria preventiva antes do solver.
+        """
+        professores = {}
+
+        contexto = ContextoAuditoria.criar(
+            lotacoes=lotacoes,
+        )
+
+        auditor = AuditorViabilidade(contexto)
+        resultados = auditor.auditar()
+
+        print("\n=== AUDITORIA DE VIABILIDADE ===")
+
+        for resultado in resultados.values():
+            status = "OK" if resultado.ok else "ERRO"
+
+            print(f"{resultado.nome:20} {status}")
+
+            for informacao in resultado.informacoes:
+                print(f"  {informacao}")
+
+            for aviso in resultado.avisos:
+                print(
+                    f"  AVISO — {aviso.titulo}: "
+                    f"{aviso.descricao}"
+                )
+
+            for erro in resultado.erros:
+                print(
+                    f"  ERRO — {erro.titulo}: "
+                    f"{erro.descricao}"
+                )
+
+        print("=== FIM DA AUDITORIA DE VIABILIDADE ===\n")
+
+        if not auditor.modelo_viavel(resultados):
+            raise ValueError(
+                "O modelo foi reprovado na Auditoria "
+                "de Viabilidade. O solver não será executado."
+            )
+
+    @staticmethod
+    def _imprimir_cargas_professores(
+        lotacoes: dict,
+    ) -> None:
+        """
+        Exibe a carga total de cada professor.
+        """
+        totais = {}
+
+        for lotacao in lotacoes.values():
+            for professor, carga in lotacao.items():
+                totais[professor] = totais.get(professor, 0) + carga
+
+        print("\n=== CARGA TOTAL DOS PROFESSORES ===")
+
+        for professor in sorted(totais):
+            print(f"{professor:15} " f"{totais[professor]:2}")
+
+    @staticmethod
+    def _diagnosticar_turmas(
+        lotacoes: dict,
+    ) -> None:
+        """
+        Verifica individualmente a viabilidade
+        das turmas.
+        """
+        print("\n=== DIAGNÓSTICO POR TURMA ===")
+
+        for codigo_turma, lotacao in lotacoes.items():
+            try:
+                gerador_turma = GeradorEscola(
+                    {
+                        codigo_turma: lotacao,
+                    }
+                )
+
+                gerador_turma.resolver()
+
+                print(f"✓ Turma {codigo_turma}: " "VIÁVEL")
+
+            except ValueError as erro:
+                print(f"✗ Turma {codigo_turma}: " f"INVIÁVEL — {erro}")
+
+        print("=== FIM DO DIAGNÓSTICO ===\n")
