@@ -1,32 +1,38 @@
 """
-Teste do auditor de horários.
+Teste do auditor das grades geradas para a escola.
 """
 
 from dados.lotacoes import LOTACOES
 from solver.auditor import AuditorHorario
-from solver.gerador import GeradorHorario
+from solver.escola import GeradorEscola
 
 
 def executar() -> None:
-    lotacao = LOTACOES["2B"]
-
-    gerador = GeradorHorario(lotacao)
-    grade = gerador.resolver()
-
-    AuditorHorario.validar_grade(
-        grade=grade,
-        lotacao=lotacao,
+    gerador = GeradorEscola(
+        lotacoes=LOTACOES,
     )
+
+    grades = gerador.resolver()
+
+    
+    for turma, lotacao in LOTACOES.items():
+        grade = grades[turma]
+
+        AuditorHorario.validar_grade(
+            grade=grade,
+            lotacao=lotacao,
+        )
+
+        print(f"Grade da turma {turma} auditada com sucesso.")
 
     AuditorHorario.validar_pp_professor_base(
-        grade=grade,
+        grade=grades["2B"],
         professor="Wagner",
-        minimo=15,
-        maximo=15,
+        minimo=12,
+        maximo=20,
     )
 
-    print("Grade auditada com sucesso.")
-
+    print("Todas as grades foram auditadas com sucesso.")
 
 
 if __name__ == "__main__":

@@ -74,7 +74,7 @@ class AplicadorRestricoesEscola:
         self.gerador.adicionar_uma_aula_por_horario()
         self.gerador.adicionar_cargas_horarias()
         self.gerador.adicionar_sem_choques()
-        self.gerador.adicionar_maximo_diario(maximo=6)
+        self.gerador.adicionar_maximo_diario_por_turma(maximo=6)
 
         self.aplicar_restricoes_cadastradas()
 

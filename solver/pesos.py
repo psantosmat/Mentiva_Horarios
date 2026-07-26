@@ -1,8 +1,31 @@
 """
-Pesos utilizados na função objetivo.
+Pesos utilizados pela função objetivo.
 
-Quanto maior o peso, maior será a prioridade do solver
-em evitar aquela situação.
+Todos os pesos da otimização devem ser
+definidos neste arquivo.
 """
 
-PESO_AULA_ISOLADA = 1000
+
+class Pesos:
+    """
+    Pesos da função objetivo.
+    """
+
+    # Muito importantes
+
+    PP_BASE = 1000
+
+    # Importantes
+
+    AULA_ISOLADA = 500
+    JANELA = 300
+    TROCA_PROFESSOR = 200
+
+    # Médias
+
+    DISTRIBUICAO = 100
+    CONSECUTIVAS = 50
+
+    # Baixas
+
+    PREFERENCIA = 10

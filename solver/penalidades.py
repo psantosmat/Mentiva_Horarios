@@ -9,7 +9,7 @@ from typing import Any
 
 from ortools.sat.python import cp_model
 
-from solver.pesos import PESO_AULA_ISOLADA
+from solver.pesos import Pesos
 
 
 class AplicadorPenalidades:
@@ -44,6 +44,7 @@ class AplicadorPenalidades:
         custo para que o solver prefira soluções sem a lacuna.
         """
         primeira_aula = min(self.gerador.AULAS)
+
         ultima_aula = max(self.gerador.AULAS)
 
         for professor in self.gerador.lotacao:
@@ -86,32 +87,17 @@ class AplicadorPenalidades:
             aula + 1,
         )
 
-        isolada = self.modelo.new_bool_var(
-            f"iso_{professor}_{dia}_{aula}"
-        )
+        isolada = self.modelo.new_bool_var(f"iso_{professor}_{dia}_{aula}")
 
-        # isolada <= anterior
-        self.modelo.add(
-            isolada <= anterior
-        )
+        self.modelo.add(isolada <= anterior)
 
-        # isolada <= NOT atual
-        self.modelo.add(
-            isolada + atual <= 1
-        )
+        self.modelo.add(isolada + atual <= 1)
 
-        # isolada <= posterior
-        self.modelo.add(
-            isolada <= posterior
-        )
+        self.modelo.add(isolada <= posterior)
 
-        # isolada >= anterior AND NOT atual AND posterior
-        self.modelo.add(
-            isolada
-            >= anterior - atual + posterior - 1
-        )
+        self.modelo.add(isolada >= anterior - atual + posterior - 1)
 
         self.objetivo.adicionar(
-            isolada,
-            PESO_AULA_ISOLADA,
+            variavel=isolada,
+            peso=Pesos.AULA_ISOLADA,
         )

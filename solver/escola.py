@@ -3,11 +3,11 @@ Gerador de horários da escola inteira.
 """
 
 from ortools.sat.python import cp_model
-from solver.restricoes_escola import (
-    AplicadorRestricoesEscola,
-)
-from repository.restricao_repository import RestricaoRepository
 
+from solver.objetivo import FuncaoObjetivo
+from solver.penalidades_escola import AplicadorPenalidadesEscola
+from solver.restricoes_escola import AplicadorRestricoesEscola
+from repository.restricao_repository import RestricaoRepository
 
 class GeradorEscola:
     """
@@ -95,38 +95,40 @@ class GeradorEscola:
                     == quantidade
                 )
 
-    def adicionar_maximo_diario(
+    def adicionar_maximo_diario_por_turma(
         self,
         maximo: int = 6,
     ) -> None:
         """
-        Limita a quantidade diária de aulas de cada professor.
+        Limita a quantidade diária de aulas de cada professor
+        dentro de uma mesma turma.
+
+        O professor pode ultrapassar esse total no conjunto da
+        escola, desde que as aulas estejam distribuídas em turmas
+        diferentes e não exista choque de horário.
         """
-        professores = {
-            professor
-            for lotacao in self.lotacoes.values()
-            for professor in lotacao
-        }
+        if maximo <= 0:
+            raise ValueError(
+                "O máximo diário por turma deve ser maior que zero."
+            )
 
-        for professor in professores:
-            for dia in self.DIAS:
-                variaveis_professor = [
-                    self.variaveis[
-                        (
-                            turma,
-                            professor,
-                            dia,
-                            aula,
-                        )
+        for turma, lotacao in self.lotacoes.items():
+            for professor in lotacao:
+                for dia in self.DIAS:
+                    variaveis = [
+                        self.variaveis[
+                            (
+                                turma,
+                                professor,
+                                dia,
+                                aula,
+                            )
+                        ]
+                        for aula in self.AULAS
                     ]
-                    for turma, lotacao in self.lotacoes.items()
-                    if professor in lotacao
-                    for aula in self.AULAS
-                ]
 
-                if variaveis_professor:
                     self.modelo.add(
-                        sum(variaveis_professor) <= maximo
+                        sum(variaveis) <= maximo
                     )
 
     def adicionar_sem_choques(self) -> None:
@@ -167,6 +169,16 @@ class GeradorEscola:
         self.criar_variaveis()
 
         AplicadorRestricoesEscola(self).aplicar()
+
+        objetivo = FuncaoObjetivo(self)
+
+        aplicador_penalidades = AplicadorPenalidadesEscola(
+            gerador=self,
+            objetivo=objetivo,
+        )
+        aplicador_penalidades.aplicar()
+
+        objetivo.aplicar()
     
     def resolver(
         self,
