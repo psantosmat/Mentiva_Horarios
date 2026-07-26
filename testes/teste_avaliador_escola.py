@@ -36,6 +36,10 @@ def executar() -> None:
     assert resumo["trocas_professor"] == 162
     assert resumo["pontuacao"] == 244
 
+    assert resumo["media_aulas_isoladas"] == 3.1
+    assert resumo["media_interrupcoes"] == 5.1
+    assert resumo["media_trocas_professor"] == 16.2
+
     assert len(avaliadores) == 10
 
     assert sorted(avaliadores.keys()) == avaliador.turmas
@@ -85,6 +89,21 @@ def executar() -> None:
     print(f"Pontuação total da escola: " f"{avaliador.pontuacao_total()}")
 
     print("Resumo global:", resumo)
+
+    print(
+    f"Média de aulas isoladas por turma: "
+    f"{avaliador.media_aulas_isoladas()}"
+    )
+
+    print(
+        f"Média de interrupções por turma: "
+        f"{avaliador.media_interrupcoes()}"
+    )
+
+    print(
+        f"Média de trocas por turma: "
+        f"{avaliador.media_trocas_professor()}"
+    )
 
     print("=" * 50)
 

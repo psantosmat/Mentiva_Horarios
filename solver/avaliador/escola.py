@@ -134,6 +134,48 @@ class AvaliadorEscola:
 
         return total
 
+    def media_aulas_isoladas(self) -> float:
+        """
+        Retorna a média de aulas isoladas
+        por turma.
+        """
+
+        if self.quantidade_turmas() == 0:
+            return 0.0
+
+        return (
+            self.total_aulas_isoladas()
+            / self.quantidade_turmas()
+        )
+
+    def media_interrupcoes(self) -> float:
+        """
+        Retorna a média de interrupções
+        por turma.
+        """
+
+        if self.quantidade_turmas() == 0:
+            return 0.0
+
+        return (
+            self.total_interrupcoes()
+            / self.quantidade_turmas()
+        )
+
+    def media_trocas_professor(self) -> float:
+        """
+        Retorna a média de trocas de professor
+        por turma.
+        """
+
+        if self.quantidade_turmas() == 0:
+            return 0.0
+
+        return (
+            self.total_trocas_professor()
+            / self.quantidade_turmas()
+        )
+
     def resumo(self) -> dict:
         """
         Retorna o resumo global de qualidade
@@ -143,17 +185,12 @@ class AvaliadorEscola:
         return {
             "quantidade_turmas": self.quantidade_turmas(),
             "quantidade_aulas": self.quantidade_aulas(),
-            "media_aulas_por_turma": (
-                self.media_aulas_por_turma()
-            ),
-            "aulas_isoladas": (
-                self.total_aulas_isoladas()
-            ),
-            "interrupcoes": (
-                self.total_interrupcoes()
-            ),
-            "trocas_professor": (
-                self.total_trocas_professor()
-            ),
+            "media_aulas_por_turma": (self.media_aulas_por_turma()),
+            "aulas_isoladas": (self.total_aulas_isoladas()),
+            "media_aulas_isoladas": (self.media_aulas_isoladas()),
+            "interrupcoes": (self.total_interrupcoes()),
+            "media_interrupcoes": (self.media_interrupcoes()),
+            "trocas_professor": (self.total_trocas_professor()),
+            "media_trocas_professor": (self.media_trocas_professor()),
             "pontuacao": self.pontuacao_total(),
         }
