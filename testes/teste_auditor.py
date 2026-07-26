@@ -14,13 +14,13 @@ def executar() -> None:
 
     grades = gerador.resolver()
 
-    
     for turma, lotacao in LOTACOES.items():
         grade = grades[turma]
 
         AuditorHorario.validar_grade(
             grade=grade,
             lotacao=lotacao,
+            maximo=20,
         )
 
         print(f"Grade da turma {turma} auditada com sucesso.")
