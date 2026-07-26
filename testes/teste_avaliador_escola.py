@@ -28,6 +28,49 @@ def executar() -> None:
 
     resumo = avaliador.resumo()
 
+    ranking = avaliador.ranking_turmas()
+
+    melhor = avaliador.melhor_turma()
+    pior = avaliador.pior_turma()
+
+    diagnostico = avaliador.diagnostico()
+
+    mensagem = avaliador.mensagem_diagnostico()
+
+    assert diagnostico["mensagem"] == mensagem
+
+    assert mensagem == (
+    "O principal ponto de atenção "
+    "do horário são as trocas de professor."
+)
+
+    assert diagnostico["melhor_turma"] == melhor
+    assert diagnostico["pior_turma"] == pior
+    assert diagnostico["aulas_isoladas"] == 31
+    assert diagnostico["interrupcoes"] == 51
+    assert diagnostico["trocas_professor"] == 162
+    assert diagnostico["pontuacao"] == 244
+
+    assert melhor == ranking[0]
+    assert pior == ranking[-1]
+
+    assert melhor is not None
+    assert pior is not None
+
+    assert len(ranking) == 10
+
+    assert sorted(
+        turma for turma, _ in ranking
+    ) == avaliador.turmas
+
+    assert ranking == sorted(
+        ranking,
+        key=lambda item: (
+            item[1],
+            item[0],
+        ),
+    )
+
     assert resumo["quantidade_turmas"] == 10
     assert resumo["quantidade_aulas"] == 350
     assert resumo["media_aulas_por_turma"] == 35.0
@@ -104,6 +147,40 @@ def executar() -> None:
         f"Média de trocas por turma: "
         f"{avaliador.media_trocas_professor()}"
     )
+
+    print("Ranking das turmas:")
+
+    for posicao, (
+        turma,
+        pontuacao,
+    ) in enumerate(
+        ranking,
+        start=1,
+    ):
+        print(f"{posicao:>2}º " f"{turma:<2} -> " f"{pontuacao} pontos")
+
+    print()
+
+    print(
+        f"Melhor turma: "
+        f"{melhor[0]} "
+        f"({melhor[1]} pontos)"
+    )
+
+    print(
+        f"Pior turma: "
+        f"{pior[0]} "
+        f"({pior[1]} pontos)"
+    )
+
+    print()
+
+    print("Diagnóstico global:")
+    print(diagnostico)
+
+    print()
+    print("Mensagem do diagnóstico:")
+    print(mensagem)
 
     print("=" * 50)
 

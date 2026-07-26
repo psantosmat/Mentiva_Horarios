@@ -82,6 +82,104 @@ class AvaliadorEscola:
 
         return resultado
 
+    def ranking_turmas(self) -> list[tuple[str, int]]:
+        """
+        Retorna as turmas ordenadas pela
+        pontuação de qualidade.
+        """
+
+        ranking = []
+
+        for turma, avaliador in self.avaliadores().items():
+            ranking.append(
+                (
+                    turma,
+                    avaliador.pontuacao(),
+                )
+            )
+
+        ranking.sort(
+            key=lambda item: (
+                item[1],
+                item[0],
+            )
+        )
+
+        return ranking
+
+    def melhor_turma(self) -> tuple[str, int] | None:
+        """
+        Retorna a turma com a melhor
+        pontuação da escola.
+        """
+
+        ranking = self.ranking_turmas()
+
+        if not ranking:
+            return None
+
+        return ranking[0]
+
+    def pior_turma(self) -> tuple[str, int] | None:
+        """
+        Retorna a turma com a pior
+        pontuação da escola.
+        """
+
+        ranking = self.ranking_turmas()
+
+        if not ranking:
+            return None
+
+        return ranking[-1]
+
+    def diagnostico(self) -> dict:
+        """
+        Retorna um diagnóstico global
+        da qualidade do horário.
+        """
+
+        melhor = self.melhor_turma()
+        pior = self.pior_turma()
+
+        return {
+            "melhor_turma": melhor,
+            "pior_turma": pior,
+            "aulas_isoladas": (self.total_aulas_isoladas()),
+            "interrupcoes": (self.total_interrupcoes()),
+            "trocas_professor": (self.total_trocas_professor()),
+            "pontuacao": (self.pontuacao_total()),
+            "mensagem": self.mensagem_diagnostico(),
+        }
+
+    def mensagem_diagnostico(self) -> str:
+        """
+        Retorna uma mensagem textual com o
+        principal ponto de atenção do horário.
+        """
+
+        indicadores = {
+            "aulas isoladas": (
+                self.total_aulas_isoladas()
+            ),
+            "interrupções": (
+                self.total_interrupcoes()
+            ),
+            "trocas de professor": (
+                self.total_trocas_professor()
+            ),
+        }
+
+        principal = max(
+            indicadores,
+            key=indicadores.get,
+        )
+
+        return (
+            "O principal ponto de atenção "
+            f"do horário são as {principal}."
+        )
+
     def total_aulas_isoladas(self) -> int:
         """
         Retorna o total de aulas isoladas
