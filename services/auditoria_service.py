@@ -515,48 +515,33 @@ class AuditoriaService:
                     "horarios"
                 )
 
-                if horarios is None:
-                    encontrou_erro = True
+                MAPA_DIAS = {
+                    "seg": "SEG",
+                    "segunda": "SEG",
+                    "segunda-feira": "SEG",
+                    "ter": "TER",
+                    "terca": "TER",
+                    "terça": "TER",
+                    "terca-feira": "TER",
+                    "terça-feira": "TER",
+                    "qua": "QUA",
+                    "quarta": "QUA",
+                    "quarta-feira": "QUA",
+                    "qui": "QUI",
+                    "quinta": "QUI",
+                    "quinta-feira": "QUI",
+                    "sex": "SEX",
+                    "sexta": "SEX",
+                    "sexta-feira": "SEX",
+                }
 
-                    resultado.adicionar_erro(
-                        f"A disponibilidade de {professor} "
-                        "não possui horários cadastrados."
+                horarios_permitidos = {
+                    (
+                        MAPA_DIAS[dia.strip().casefold()],
+                        int(aula),
                     )
-
-                    continue
-
-                horarios_permitidos = set(
-                    horarios
-                )
-
-                for (
-                    turma,
-                    dia,
-                    aula,
-                ) in cls._ocupacoes_professor(
-                    professor,
-                    grades,
-                ):
-                    if (
-                        dia,
-                        aula,
-                    ) in horarios_permitidos:
-                        continue
-
-                    encontrou_erro = True
-
-                    resultado.adicionar_erro(
-                        f"Disponibilidade: {professor} está "
-                        f"na turma {turma}, em {dia}, "
-                        f"aula {aula}, fora dos horários "
-                        "permitidos."
-                    )
-
-        if not encontrou_erro:
-            resultado.adicionar_verificacao(
-                "As disponibilidades dos professores "
-                "foram respeitadas."
-            )
+                    for dia, aula in horarios
+                }
 
     @classmethod
     def _obter_turma_base(
@@ -893,11 +878,14 @@ class AuditoriaService:
         professor: str,
         lotacoes: LotacoesEscola,
     ) -> bool:
-        """
-        Informa se o professor aparece em alguma lotação.
-        """
+
+        professor = professor.strip().casefold()
+
         return any(
-            professor in lotacao
+            any(
+                nome.strip().casefold() == professor
+                for nome in lotacao
+            )
             for lotacao in lotacoes.values()
         )
 

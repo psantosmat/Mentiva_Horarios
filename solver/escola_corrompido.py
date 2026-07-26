@@ -65,13 +65,13 @@ class GeradorEscola:
     
 
     def adicionar_disponibilidades(self) -> None:
-    """
-    Impede que um professor seja alocado fora de sua disponibilidade.
-    """
+        """
+        Impede que um professor seja alocado fora de sua disponibilidade.
+        """
 
-    for professor, restricoes in self.restricoes.items():
+        for professor, restricoes in self.restricoes.items():
 
-        horarios_permitidos = None
+            horarios_permitidos = None
 
         for restricao in restricoes:
             if restricao["tipo"] == "disponibilidade":

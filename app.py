@@ -14,7 +14,7 @@ import customtkinter as ctk
 
 from interface.paginas.dashboard import DashboardPage
 from interface.paginas.turmas import TurmasPage
-
+from interface.paginas.restricoes import RestricoesPage
 
 class MentivaApp(ctk.CTk):
     """
@@ -37,6 +37,18 @@ class MentivaApp(ctk.CTk):
         self.geometry("1280x760")
         self.minsize(1050, 650)
 
+        self.geometry("1100x700+100+100")
+        self.update_idletasks()
+        self.deiconify()
+        self.lift()
+        self.focus_force()
+        self.attributes("-topmost", True)
+
+        self.after(
+            1500,
+            lambda: self.attributes("-topmost", False),
+        )
+
         ctk.set_appearance_mode("System")
         ctk.set_default_color_theme("blue")
 
@@ -47,9 +59,9 @@ class MentivaApp(ctk.CTk):
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
+        
         self._criar_menu_lateral()
         self._criar_area_principal()
-
         self.exibir_dashboard()
 
     def _criar_menu_lateral(self) -> None:
@@ -155,9 +167,7 @@ class MentivaApp(ctk.CTk):
             linha=6,
             chave="restricoes",
             texto="Restrições",
-            comando=lambda: self._exibir_pagina_em_breve(
-                "Restrições"
-            ),
+            comando=self.exibir_restricoes,
         )
 
         self._criar_botao_menu(
@@ -384,6 +394,24 @@ class MentivaApp(ctk.CTk):
             "turmas",
         )
 
+    def exibir_restricoes(self) -> None:
+        pagina = RestricoesPage(
+            self.area_principal
+        )
+
+        self._trocar_pagina(
+            pagina,
+            "restricoes",
+        )
+    def exibir_restricoes(self):
+
+        pagina = RestricoesPage(self.area_principal)
+
+        self._trocar_pagina(
+            pagina,
+            "restricoes",
+        )
+
     def _exibir_pagina_em_breve(
         self,
         titulo: str,
@@ -490,4 +518,5 @@ def iniciar_aplicacao() -> None:
 
 
 if __name__ == "__main__":
-    iniciar_aplicacao()
+    app = MentivaApp()
+    app.mainloop()

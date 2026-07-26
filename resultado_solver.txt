@@ -1,0 +1,1264 @@
+>>> HORÁRIO SERVICE EXECUTADO <<<
+
+=== AUDITORIA DE VIABILIDADE ===
+Carga                OK
+  Total de aulas cadastradas: 350.
+  Total de turmas auditadas: 10.
+  Total de professores com carga: 24.
+Disponibilidade      OK
+Dias                 OK
+Professores          OK
+Lotações             OK
+  Turmas auditadas: 10.
+  Lotações auditadas: 115.
+Capacidade professor OK
+  Professores auditados: 24.
+  Horários semanais considerados: 35.
+Capacidade turma     OK
+  Turmas auditadas: 10.
+  Horários semanais considerados: 35.
+=== FIM DA AUDITORIA DE VIABILIDADE ===
+
+
+=== CARGA TOTAL DOS PROFESSORES ===
+Ademildo         8
+Alessandra      10
+Ana Paula       10
+Arielly         20
+Auxiliadora     20
+Crispim         20
+Cristiana       20
+Célia           20
+Dulcina         10
+Elvis            4
+Emilene         10
+Gisélica        12
+Helena          10
+Ivan            10
+Jair            20
+Judokan         16
+Laécio           8
+Luana           10
+Mara            20
+Mareny          20
+Mari            20
+Mariana         10
+Reginaldo       12
+Wagner          30
+
+=== DIAGNÓSTICO POR TURMA ===
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 2  Horários disponíveis=9
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga= 3  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Helena -> disponibilidade
+Helena          Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.07 segundos
+Conflitos: 5
+Ramificações: 1325
+============================================================
+✓ Turma 1A: VIÁVEL
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 2  Horários disponíveis=9
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga= 3  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Helena -> disponibilidade
+Helena          Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.01 segundos
+Conflitos: 0
+Ramificações: 358
+============================================================
+✓ Turma 1B: VIÁVEL
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 2  Horários disponíveis=9
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga= 2  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Helena -> disponibilidade
+Helena          Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.01 segundos
+Conflitos: 4
+Ramificações: 1469
+============================================================
+✓ Turma 2A: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 2  Horários disponíveis=9
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga= 2  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Helena -> disponibilidade
+Helena          Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.02 segundos
+Conflitos: 0
+Ramificações: 1250
+============================================================
+✓ Turma 2B: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 3  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Helena -> disponibilidade
+Helena          Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.02 segundos
+Conflitos: 58
+Ramificações: 1148
+============================================================
+✓ Turma 3A: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga= 4  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.01 segundos
+Conflitos: 1
+Ramificações: 1046
+============================================================
+✓ Turma 3B: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga= 2  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 2  Horários disponíveis=17
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.02 segundos
+Conflitos: 3
+Ramificações: 1433
+============================================================
+✓ Turma 4A: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga= 2  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga= 2  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 2  Horários disponíveis=17
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.02 segundos
+Conflitos: 19
+Ramificações: 1356
+============================================================
+✓ Turma 4B: VIÁVEL
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga= 2  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 2  Horários disponíveis=17
+Aplicando: Elvis -> disponibilidade
+Elvis           Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: INFEASIBLE
+Tempo: 0.01 segundos
+Conflitos: 8
+Ramificações: 1093
+============================================================
+✗ Turma 5A: INVIÁVEL — O modelo foi considerado INVIÁVEL pelo solver.
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga= 2  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga= 1  Horários disponíveis=15
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga= 1  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga= 1  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga= 1  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga= 1  Horários disponíveis=16
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga= 1  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga= 2  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 2  Horários disponíveis=17
+Aplicando: Elvis -> disponibilidade
+Elvis           Carga= 2  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: OPTIMAL
+Tempo: 0.01 segundos
+Conflitos: 52
+Ramificações: 1449
+============================================================
+✓ Turma 5B: VIÁVEL
+=== FIM DO DIAGNÓSTICO ===
+
+
+================================================================
+DIAGNÓSTICO PROGRESSIVO DAS RESTRIÇÕES
+================================================================
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+✓ Após adicionar Auxiliadora     Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+✓ Após adicionar Mara            Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+✓ Após adicionar Cristiana       Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+✓ Após adicionar Wagner          Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+✓ Após adicionar Mareny          Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+✓ Após adicionar Arielly         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+✓ Após adicionar Jair            Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+✓ Após adicionar Célia           Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+✓ Após adicionar Mari            Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+✓ Após adicionar Crispim         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+✓ Após adicionar Ademildo        Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+✓ Após adicionar Reginaldo       Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+✓ Após adicionar Luana           Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+✓ Após adicionar Judokan         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+✓ Após adicionar Ivan            Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+✓ Após adicionar Ana Paula       Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+✓ Após adicionar Mariana         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+✓ Após adicionar Dulcina         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+✓ Após adicionar Alessandra      Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+✓ Após adicionar Emilene         Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga=12  Horários disponíveis=16
+✓ Após adicionar Gisélica        Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga=12  Horários disponíveis=16
+Aplicando: Helena -> disponibilidade
+Helena          Carga=10  Horários disponíveis=16
+✓ Após adicionar Helena          Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga=12  Horários disponíveis=16
+Aplicando: Helena -> disponibilidade
+Helena          Carga=10  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 8  Horários disponíveis=17
+✓ Após adicionar Laécio          Status: OPTIMAL
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga=12  Horários disponíveis=16
+Aplicando: Helena -> disponibilidade
+Helena          Carga=10  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 8  Horários disponíveis=17
+Aplicando: Elvis -> disponibilidade
+Elvis           Carga= 4  Horários disponíveis=16
+✗ Após adicionar Elvis           Status: INFEASIBLE
+
+A inviabilidade surgiu ao acrescentar as restrições de Elvis.
+Isso pode representar conflito com uma das restrições aplicadas anteriormente.
+================================================================
+Aplicando: Auxiliadora -> pp_base
+Aplicando: Auxiliadora -> disponibilidade
+Auxiliadora     Carga=20  Horários disponíveis=28
+Aplicando: Mara -> pp_base
+Aplicando: Mara -> disponibilidade
+Mara            Carga=20  Horários disponíveis=28
+Aplicando: Cristiana -> pp_base
+Aplicando: Cristiana -> disponibilidade
+Cristiana       Carga=20  Horários disponíveis=28
+Aplicando: Wagner -> pp_base
+Aplicando: Wagner -> maximo_diario
+Aplicando: Mareny -> pp_base
+Aplicando: Mareny -> disponibilidade
+Mareny          Carga=20  Horários disponíveis=28
+Aplicando: Arielly -> pp_base
+Aplicando: Arielly -> disponibilidade
+Arielly         Carga=20  Horários disponíveis=28
+Aplicando: Jair -> pp_base
+Aplicando: Jair -> disponibilidade
+Jair            Carga=20  Horários disponíveis=28
+Aplicando: Célia -> pp_base
+Aplicando: Célia -> disponibilidade
+Célia           Carga=20  Horários disponíveis=28
+Aplicando: Mari -> pp_base
+Aplicando: Mari -> disponibilidade
+Mari            Carga=20  Horários disponíveis=26
+Aplicando: Crispim -> pp_base
+Aplicando: Crispim -> disponibilidade
+Crispim         Carga=20  Horários disponíveis=28
+Aplicando: Ademildo -> disponibilidade
+Ademildo        Carga= 8  Horários disponíveis=9
+Aplicando: Reginaldo -> disponibilidade
+Reginaldo       Carga=12  Horários disponíveis=12
+Aplicando: Luana -> disponibilidade
+Luana           Carga=10  Horários disponíveis=15
+Aplicando: Judokan -> disponibilidade
+Judokan         Carga=16  Horários disponíveis=21
+Aplicando: Ivan -> disponibilidade
+Ivan            Carga=10  Horários disponíveis=11
+Aplicando: Ana Paula -> disponibilidade
+Ana Paula       Carga=10  Horários disponíveis=14
+Aplicando: Mariana -> disponibilidade
+Mariana         Carga=10  Horários disponíveis=14
+Aplicando: Dulcina -> disponibilidade
+Dulcina         Carga=10  Horários disponíveis=16
+Aplicando: Alessandra -> disponibilidade
+Alessandra      Carga=10  Horários disponíveis=28
+Aplicando: Emilene -> disponibilidade
+Emilene         Carga=10  Horários disponíveis=28
+Aplicando: Gisélica -> disponibilidade
+Gisélica        Carga=12  Horários disponíveis=16
+Aplicando: Helena -> disponibilidade
+Helena          Carga=10  Horários disponíveis=16
+Aplicando: Laécio -> disponibilidade
+Laécio          Carga= 8  Horários disponíveis=17
+Aplicando: Elvis -> disponibilidade
+Elvis           Carga= 4  Horários disponíveis=16
+
+============================================================
+RESULTADO DO SOLVER
+============================================================
+Status: INFEASIBLE
+Tempo: 0.19 segundos
+Conflitos: 252
+Ramificações: 15511
+============================================================
+
+Erro ao gerar horários: O modelo foi considerado INVIÁVEL pelo solver.

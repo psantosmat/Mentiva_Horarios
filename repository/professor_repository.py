@@ -7,9 +7,7 @@ from modelos import Professor
 from .base_repository import BaseRepository
 
 
-class ProfessorRepository(
-    BaseRepository[Professor]
-):
+class ProfessorRepository(BaseRepository[Professor]):
     """
     Responsável pela persistência de professores.
     """
@@ -28,8 +26,11 @@ class ProfessorRepository(
         return Professor(
             id=registro["id"],
             nome=registro["nome"],
+            nome_horario=registro["nome_horario"],
             matricula=registro["matricula"],
             carga_horaria=registro["carga_horaria"],
+            tipo=registro["tipo"],
+            situacao=registro["situacao"],
             max_aulas_dia=registro["max_aulas_dia"],
             ativo=bool(registro["ativo"]),
             observacoes=registro["observacoes"],
@@ -46,21 +47,27 @@ class ProfessorRepository(
         sql = """
             INSERT INTO professores (
                 nome,
+                nome_horario,
                 matricula,
                 carga_horaria,
+                tipo,
+                situacao,
                 max_aulas_dia,
                 ativo,
                 observacoes
             )
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """
 
         self.executar(
             sql,
             (
                 professor.nome,
+                professor.nome_horario,
                 professor.matricula,
                 professor.carga_horaria,
+                professor.tipo,
+                professor.situacao,
                 professor.max_aulas_dia,
                 int(professor.ativo),
                 professor.observacoes,
@@ -80,17 +87,17 @@ class ProfessorRepository(
         """
 
         if professor.id is None:
-            raise ValueError(
-                "Não é possível atualizar "
-                "um professor sem ID."
-            )
+            raise ValueError("Não é possível atualizar " "um professor sem ID.")
 
         sql = """
             UPDATE professores
             SET
                 nome = ?,
+                nome_horario = ?,
                 matricula = ?,
                 carga_horaria = ?,
+                tipo = ?,
+                situacao = ?,
                 max_aulas_dia = ?,
                 ativo = ?,
                 observacoes = ?
@@ -101,8 +108,11 @@ class ProfessorRepository(
             sql,
             (
                 professor.nome,
+                professor.nome_horario,
                 professor.matricula,
                 professor.carga_horaria,
+                professor.tipo,
+                professor.situacao,
                 professor.max_aulas_dia,
                 int(professor.ativo),
                 professor.observacoes,
@@ -143,8 +153,11 @@ class ProfessorRepository(
             SELECT
                 id,
                 nome,
+                nome_horario,
                 matricula,
                 carga_horaria,
+                tipo,
+                situacao,
                 max_aulas_dia,
                 ativo,
                 observacoes
@@ -154,9 +167,7 @@ class ProfessorRepository(
             (professor_id,),
         )
 
-        return self._converter_registro(
-            registro
-        )
+        return self._converter_registro(registro)
 
     def buscar_por_matricula(
         self,
@@ -171,8 +182,11 @@ class ProfessorRepository(
             SELECT
                 id,
                 nome,
+                nome_horario,
                 matricula,
                 carga_horaria,
+                tipo,
+                situacao,
                 max_aulas_dia,
                 ativo,
                 observacoes
@@ -182,9 +196,7 @@ class ProfessorRepository(
             (matricula,),
         )
 
-        return self._converter_registro(
-            registro
-        )
+        return self._converter_registro(registro)
 
     def listar(
         self,
@@ -198,8 +210,11 @@ class ProfessorRepository(
             SELECT
                 id,
                 nome,
+                nome_horario,
                 matricula,
                 carga_horaria,
+                tipo,
+                situacao,
                 max_aulas_dia,
                 ativo,
                 observacoes
@@ -222,10 +237,5 @@ class ProfessorRepository(
         return [
             professor
             for registro in registros
-            if (
-                professor :=
-                self._converter_registro(
-                    registro
-                )
-            ) is not None
+            if (professor := self._converter_registro(registro)) is not None
         ]

@@ -123,7 +123,8 @@ RESTRICOES = {
         "sexta": "PP",
     },
     "Elvis": {
-        "dias": ["SEG", "TER", "QUI", "SEX"],
+        "dias": ["SEG", "TER", "QUA", "QUI", "SEX"],
         "periodo": "PP",
+        "periodo": "SP",
     },
 }

@@ -31,9 +31,7 @@ class MenuLateral(ctk.CTkFrame):
             text_color=COR_TEXTO,
         )
 
-        titulo.pack(
-            pady=(30, 40)
-        )
+        titulo.pack(pady=(30, 40))
 
         botoes = [
             "Dashboard",
@@ -42,9 +40,13 @@ class MenuLateral(ctk.CTkFrame):
             "Componentes",
             "Atribuições",
             "Disponibilidades",
+            "Restrições",
             "Horários",
+            "Consultas",
             "Configurações",
         ]
+
+        self.botoes = {}
 
         for texto in botoes:
 
@@ -54,6 +56,6 @@ class MenuLateral(ctk.CTkFrame):
                 width=190,
             )
 
-            botao.pack(
-                pady=6
-            )
+            botao.pack(pady=6)
+
+            self.botoes[texto] = botao

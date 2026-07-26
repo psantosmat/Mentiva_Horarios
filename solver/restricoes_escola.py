@@ -11,7 +11,6 @@ from repository.restricao_repository import (
     RestricaoRepository,
 )
 
-
 RegraRestricao = dict[str, Any]
 
 
@@ -21,9 +20,55 @@ class AplicadorRestricoesEscola:
     da escola inteira.
     """
 
+    MAPA_DIAS = {
+        "seg": "SEG",
+        "segunda": "SEG",
+        "segunda-feira": "SEG",
+        "ter": "TER",
+        "terca": "TER",
+        "terça": "TER",
+        "terca-feira": "TER",
+        "terça-feira": "TER",
+        "qua": "QUA",
+        "quarta": "QUA",
+        "quarta-feira": "QUA",
+        "qui": "QUI",
+        "quinta": "QUI",
+        "quinta-feira": "QUI",
+        "sex": "SEX",
+        "sexta": "SEX",
+        "sexta-feira": "SEX",
+    }
+
     def __init__(self, gerador) -> None:
         self.gerador = gerador
         self.modelo = gerador.modelo
+
+    @staticmethod
+    def normalizar_nome(nome: str) -> str:
+        return nome.strip().casefold()
+
+    @classmethod
+    def normalizar_dia(cls, dia: str) -> str:
+        dia_normalizado = dia.strip().casefold()
+
+        if dia_normalizado not in cls.MAPA_DIAS:
+            raise ValueError(f"Dia de semana desconhecido: {dia!r}.")
+
+        return cls.MAPA_DIAS[dia_normalizado]
+
+    def localizar_nome_lotado(
+        self,
+        professor: str,
+    ) -> str | None:
+        nome_procurado = self.normalizar_nome(professor)
+
+        for lotacao in self.gerador.lotacoes.values():
+            for nome_lotado in lotacao:
+                if self.normalizar_nome(nome_lotado) == nome_procurado:
+                    return nome_lotado
+
+        return None
 
     def aplicar(self) -> None:
         self.gerador.adicionar_uma_aula_por_horario()
@@ -39,20 +84,23 @@ class AplicadorRestricoesEscola:
     ) -> None:
         restricoes = RestricaoRepository.listar()
 
-        for professor, regras in restricoes.items():
-            # Ignora professores que não participam das
-            # lotações carregadas neste modelo.
-            if not self.professor_esta_lotado(professor):
+        for professor_repositorio, regras in restricoes.items():
+            professor = self.localizar_nome_lotado(professor_repositorio)
+
+            if professor is None:
                 continue
 
-            # Usado pelo diagnóstico progressivo para aplicar
-            # apenas os professores selecionados.
-            if (
-                self.gerador.professores_restritos is not None
-                and professor
-                not in self.gerador.professores_restritos
-            ):
-                continue
+            if self.gerador.professores_restritos is not None:
+                professores_normalizados = {
+                    self.normalizar_nome(nome)
+                    for nome in self.gerador.professores_restritos
+                }
+
+                if (
+                    self.normalizar_nome(professor_repositorio)
+                    not in professores_normalizados
+                ):
+                    continue
 
             for regra in regras:
                 tipo = regra.get("tipo")
@@ -60,15 +108,12 @@ class AplicadorRestricoesEscola:
                 if tipos is not None and tipo not in tipos:
                     continue
 
-                print(
-                    f"Aplicando: {professor} -> {tipo}"
-                )
+                print(f"Aplicando: {professor} -> {tipo}")
 
                 self._aplicar_regra(
                     professor,
                     regra,
-            )
-
+                )
 
     def professor_esta_lotado(
         self,
@@ -77,10 +122,7 @@ class AplicadorRestricoesEscola:
         """
         Verifica se o professor possui lotação em alguma turma.
         """
-        return any(
-            professor in lotacao
-            for lotacao in self.gerador.lotacoes.values()
-        )
+        return self.localizar_nome_lotado(professor) is not None
 
     def obter_turma_base(
         self,
@@ -99,16 +141,12 @@ class AplicadorRestricoesEscola:
         }
 
         if not cargas:
-            raise ValueError(
-                f"O professor {professor} não possui lotação."
-            )
+            raise ValueError(f"O professor {professor} não possui lotação.")
 
         maior_carga = max(cargas.values())
 
         turmas_principais = [
-            turma
-            for turma, carga in cargas.items()
-            if carga == maior_carga
+            turma for turma, carga in cargas.items() if carga == maior_carga
         ]
 
         if len(turmas_principais) > 1:
@@ -135,13 +173,20 @@ class AplicadorRestricoesEscola:
 
             if horarios is None:
                 raise ValueError(
-                    f"A disponibilidade de {professor} "
-                    "não possui horários."
+                    f"A disponibilidade de {professor} " "não possui horários."
                 )
+
+            horarios_normalizados = {
+                (
+                    self.normalizar_dia(dia),
+                    int(aula),
+                )
+                for dia, aula in horarios
+            }
 
             self.aplicar_disponibilidade(
                 professor,
-                set(horarios),
+                horarios_normalizados,
             )
             return
 
@@ -166,8 +211,7 @@ class AplicadorRestricoesEscola:
             return
 
         raise ValueError(
-            f"Tipo de restrição desconhecido para "
-            f"{professor}: {tipo}."
+            f"Tipo de restrição desconhecido para " f"{professor}: {tipo}."
         )
 
     def aplicar_disponibilidade(
@@ -178,15 +222,11 @@ class AplicadorRestricoesEscola:
         """
         Impede o professor de receber aulas fora dos
         horários permitidos.
-
-        A regra é aplicada em todas as turmas nas quais
-        o professor possui lotação.
         """
         total_disponivel = len(horarios_permitidos)
 
         carga_total = sum(
-            lotacao.get(professor, 0)
-            for lotacao in self.gerador.lotacoes.values()
+            lotacao.get(professor, 0) for lotacao in self.gerador.lotacoes.values()
         )
 
         print(
@@ -195,6 +235,11 @@ class AplicadorRestricoesEscola:
             f"Horários disponíveis={total_disponivel}"
         )
 
+        if total_disponivel < carga_total:
+            raise ValueError(
+                f"{professor} possui carga de {carga_total} aulas, "
+                f"mas somente {total_disponivel} horários disponíveis."
+            )
 
         for turma, lotacao in self.gerador.lotacoes.items():
             if professor not in lotacao:
@@ -214,26 +259,20 @@ class AplicadorRestricoesEscola:
                         )
                     ]
 
-                    self.modelo.add(
-                        variavel == 0
-                    )
+                    self.modelo.add(variavel == 0)
 
     def aplicar_pp_base(
-            self,
-            professor: str,
-            minimo: int,
-            maximo: int,
+        self,
+        professor: str,
+        minimo: int,
+        maximo: int,
     ) -> None:
         """
         Define a quantidade de aulas do professor-base no PP.
-
-        São consideradas somente as aulas da turma-base.
-        O PP corresponde às aulas 1, 2, 3 e 4.
         """
         if minimo < 0:
             raise ValueError(
-                f"O mínimo de aulas no PP de {professor} "
-                "não pode ser negativo."
+                f"O mínimo de aulas no PP de {professor} " "não pode ser negativo."
             )
 
         if maximo < minimo:
@@ -244,20 +283,10 @@ class AplicadorRestricoesEscola:
 
         turma_base = self.obter_turma_base(professor)
 
-        carga_base = self.gerador.lotacoes[
-            turma_base
-        ][professor]
+        carga_base = self.gerador.lotacoes[turma_base][professor]
 
-        # Em diagnósticos com apenas uma turma, um professor pode
-        # aparecer somente com uma carga complementar. Nesse caso,
-        # essa turma não deve ser tratada como sua turma-base.
         if carga_base < minimo:
             return
-
-
-        carga_base = self.gerador.lotacoes[
-            turma_base
-        ][professor]
 
         if minimo > carga_base:
             raise ValueError(
@@ -279,14 +308,9 @@ class AplicadorRestricoesEscola:
             for aula in range(1, 5)
         ]
 
-        self.modelo.add(
-            sum(variaveis_pp) >= minimo
-        )
+        self.modelo.add(sum(variaveis_pp) >= minimo)
 
-        self.modelo.add(
-            sum(variaveis_pp)
-            <= min(maximo, carga_base)
-        )
+        self.modelo.add(sum(variaveis_pp) <= min(maximo, carga_base))
 
     def aplicar_maximo_diario_professor(
         self,
@@ -294,13 +318,11 @@ class AplicadorRestricoesEscola:
         maximo: int,
     ) -> None:
         """
-        Aplica um máximo diário específico para um professor,
-        considerando todas as turmas em que ele atua.
+        Aplica um máximo diário específico para um professor.
         """
         if maximo <= 0:
             raise ValueError(
-                f"O máximo diário de {professor} "
-                "deve ser maior que zero."
+                f"O máximo diário de {professor} " "deve ser maior que zero."
             )
 
         for dia in self.gerador.DIAS:
@@ -319,6 +341,4 @@ class AplicadorRestricoesEscola:
             ]
 
             if variaveis:
-                self.modelo.add(
-                    sum(variaveis) <= maximo
-                )
+                self.modelo.add(sum(variaveis) <= maximo)

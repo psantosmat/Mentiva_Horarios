@@ -5,7 +5,7 @@ Sistema de geração automática de horários escolares.
 """
 
 from application.gerar_horario import gerar_escola
-
+from database.schema import criar_schema
 
 def exibir_grade(
     codigo_turma: str,
@@ -44,6 +44,8 @@ def main() -> None:
     """
     Gera e exibe os horários de todas as turmas da escola.
     """
+    criar_schema()
+
     try:
         grades = gerar_escola()
 
