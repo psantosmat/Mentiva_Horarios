@@ -2,6 +2,8 @@
 Avaliador global da escola.
 """
 
+from .avaliador import AvaliadorHorario
+
 
 class AvaliadorEscola:
     """
@@ -56,3 +58,102 @@ class AvaliadorEscola:
             return 0.0
 
         return self.quantidade_aulas() / self.quantidade_turmas()
+
+    def avaliadores(
+        self,
+    ) -> dict[str, AvaliadorHorario]:
+        """
+        Retorna um avaliador para cada turma.
+        """
+
+        resultado: dict[
+            str,
+            AvaliadorHorario,
+        ] = {}
+
+        for turma in self.turmas:
+            resultado[turma] = AvaliadorHorario(
+                grade=self.grades[turma],
+                lotacao=self.lotacoes.get(
+                    turma,
+                    {},
+                ),
+            )
+
+        return resultado
+
+    def total_aulas_isoladas(self) -> int:
+        """
+        Retorna o total de aulas isoladas
+        em todas as turmas.
+        """
+
+        total = 0
+
+        for avaliador in self.avaliadores().values():
+            total += avaliador.contar_aulas_isoladas()
+
+        return total
+
+    def total_interrupcoes(self) -> int:
+        """
+        Retorna o total de interrupções
+        em todas as turmas.
+        """
+
+        total = 0
+
+        for avaliador in self.avaliadores().values():
+            total += avaliador.contar_interrupcoes()
+
+        return total
+
+    def total_trocas_professor(self) -> int:
+        """
+        Retorna o total de trocas de professor
+        em todas as turmas.
+        """
+
+        total = 0
+
+        for avaliador in self.avaliadores().values():
+            total += avaliador.contar_trocas_professor()
+
+        return total
+
+    def pontuacao_total(self) -> int:
+        """
+        Retorna a pontuação total de qualidade
+        do horário de todas as turmas.
+        """
+
+        total = 0
+
+        for avaliador in self.avaliadores().values():
+            total += avaliador.pontuacao()
+
+        return total
+
+    def resumo(self) -> dict:
+        """
+        Retorna o resumo global de qualidade
+        do horário da escola.
+        """
+
+        return {
+            "quantidade_turmas": self.quantidade_turmas(),
+            "quantidade_aulas": self.quantidade_aulas(),
+            "media_aulas_por_turma": (
+                self.media_aulas_por_turma()
+            ),
+            "aulas_isoladas": (
+                self.total_aulas_isoladas()
+            ),
+            "interrupcoes": (
+                self.total_interrupcoes()
+            ),
+            "trocas_professor": (
+                self.total_trocas_professor()
+            ),
+            "pontuacao": self.pontuacao_total(),
+        }
