@@ -27,12 +27,26 @@ def executar() -> None:
 
     assert avaliador.turmas == sorted(LOTACOES.keys())
 
+    assert avaliador.quantidade_aulas() == 350
+    
+    assert avaliador.media_aulas_por_turma() == 35.0
+
     print()
     print("=" * 50)
     print("AVALIADOR GLOBAL DA ESCOLA")
     print("=" * 50)
     print(f"Quantidade de turmas: " f"{avaliador.quantidade_turmas()}")
     print("Turmas: " + ", ".join(avaliador.turmas))
+    print(
+        f"Quantidade total de aulas: "
+        f"{avaliador.quantidade_aulas()}"
+    )
+
+    print(
+        f"Média de aulas por turma: "
+        f"{avaliador.media_aulas_por_turma():.1f}"
+    )
+    
     print("=" * 50)
 
 
