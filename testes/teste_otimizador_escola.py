@@ -71,6 +71,7 @@ def auditar_grade(
             print(f"- {erro}")
 
         print("=" * 70)
+
         return False
 
     print("Grade válida.")
@@ -79,7 +80,9 @@ def auditar_grade(
     return True
 
 
-def listar_professores(grades) -> list[str]:
+def listar_professores(
+    grades,
+) -> list[str]:
     """
     Retorna os professores encontrados na grade,
     sem duplicidades e em ordem alfabética.
@@ -134,56 +137,6 @@ def criar_nome_arquivo(
     return f"horario_{nome_seguro}.xlsx"
 
 
-def selecionar_professor(
-    grades,
-) -> str | None:
-    """
-    Exibe os professores da grade e permite
-    selecionar um deles.
-    """
-
-    professores = listar_professores(grades)
-
-    if not professores:
-        print()
-        print("Nenhum professor foi encontrado na grade.")
-        return None
-
-    while True:
-        print()
-        print("=" * 60)
-        print("SELECIONE O PROFESSOR")
-        print("=" * 60)
-
-        for indice, professor in enumerate(
-            professores,
-            start=1,
-        ):
-            print(f"{indice:02d} - {professor}")
-
-        print("00 - Voltar")
-        print("=" * 60)
-
-        escolha = input("Digite o número do professor: ").strip()
-
-        if escolha == "0" or escolha == "00":
-            return None
-
-        try:
-            indice_escolhido = int(escolha)
-        except ValueError:
-            print()
-            print("Opção inválida. Digite apenas o número.")
-            continue
-
-        if not 1 <= indice_escolhido <= len(professores):
-            print()
-            print("Professor não encontrado.")
-            continue
-
-        return professores[indice_escolhido - 1]
-
-
 def exportar_horario_geral(
     grades,
 ) -> None:
@@ -202,9 +155,20 @@ def exportar_horario_geral(
         grades,
     )
 
-    exportador.exportar(
-        str(caminho_saida),
-    )
+    try:
+        exportador.exportar(
+            str(caminho_saida),
+        )
+
+    except PermissionError:
+        print()
+        print("=" * 60)
+        print("NÃO FOI POSSÍVEL SALVAR O ARQUIVO")
+        print("=" * 60)
+        print("Feche o arquivo horario_geral.xlsx " "caso ele esteja aberto.")
+        print("=" * 60)
+
+        return
 
     print()
     print("=" * 60)
@@ -219,20 +183,11 @@ def exportar_horario_geral(
 
 def exportar_horario_professor(
     grades,
+    professor: str,
 ) -> None:
     """
-    Permite selecionar um professor e exporta
-    somente seu horário.
+    Exporta o horário individual de um professor.
     """
-
-    professor = selecionar_professor(
-        grades,
-    )
-
-    if professor is None:
-        print()
-        print("Exportação por professor cancelada.")
-        return
 
     nome_arquivo = criar_nome_arquivo(
         professor,
@@ -250,13 +205,34 @@ def exportar_horario_professor(
         professor=professor,
     )
 
-    exportador.exportar(
-        str(caminho_saida),
-    )
+    try:
+        exportador.exportar(
+            str(caminho_saida),
+        )
+
+    except PermissionError:
+        print()
+        print("=" * 60)
+        print("NÃO FOI POSSÍVEL SALVAR O ARQUIVO")
+        print("=" * 60)
+        print(f"Feche o arquivo {nome_arquivo} " "caso ele esteja aberto.")
+        print("=" * 60)
+
+        return
+
+    except ValueError as erro:
+        print()
+        print("=" * 60)
+        print("ERRO NA EXPORTAÇÃO")
+        print("=" * 60)
+        print(erro)
+        print("=" * 60)
+
+        return
 
     print()
     print("=" * 60)
-    print("EXPORTAÇÃO DO HORÁRIO POR PROFESSOR")
+    print("EXPORTAÇÃO CONCLUÍDA")
     print("=" * 60)
     print(
         "Professor:",
@@ -269,12 +245,80 @@ def exportar_horario_professor(
     print("=" * 60)
 
 
-def selecionar_tipo_exportacao(
+def menu_exportacao_professor(
     grades,
 ) -> None:
     """
-    Permite escolher entre a exportação geral
-    e a exportação por professor.
+    Mantém aberto o menu de exportação individual
+    por professor.
+
+    O usuário pode gerar quantos horários desejar
+    sem executar novamente o otimizador.
+    """
+
+    professores = listar_professores(
+        grades,
+    )
+
+    if not professores:
+        print()
+        print("Nenhum professor foi encontrado na grade.")
+
+        return
+
+    while True:
+        print()
+        print("=" * 60)
+        print("HORÁRIO POR PROFESSOR")
+        print("=" * 60)
+
+        for indice, professor in enumerate(
+            professores,
+            start=1,
+        ):
+            print(f"{indice:02d} - {professor}")
+
+        print()
+        print("00 - Voltar ao menu de exportação")
+        print("=" * 60)
+
+        escolha = input("Digite o número do professor: ").strip()
+
+        if escolha in {"0", "00"}:
+            return
+
+        try:
+            indice_escolhido = int(escolha)
+
+        except ValueError:
+            print()
+            print("Opção inválida. " "Digite apenas o número.")
+
+            continue
+
+        if not 1 <= indice_escolhido <= len(professores):
+            print()
+            print("Professor não encontrado.")
+
+            continue
+
+        professor = professores[indice_escolhido - 1]
+
+        exportar_horario_professor(
+            grades=grades,
+            professor=professor,
+        )
+
+        print()
+        input("Pressione ENTER para escolher " "outro professor...")
+
+
+def menu_exportacao(
+    grades,
+) -> None:
+    """
+    Mantém o menu de exportação aberto até
+    que o usuário escolha encerrar.
     """
 
     while True:
@@ -284,7 +328,7 @@ def selecionar_tipo_exportacao(
         print("=" * 60)
         print("1 - Horário geral")
         print("2 - Horário por professor")
-        print("0 - Encerrar sem exportar")
+        print("0 - Encerrar")
         print("=" * 60)
 
         opcao = input("Escolha uma opção: ").strip()
@@ -293,21 +337,29 @@ def selecionar_tipo_exportacao(
             exportar_horario_geral(
                 grades,
             )
-            return
+
+            print()
+            input("Pressione ENTER para voltar " "ao menu...")
+
+            continue
 
         if opcao == "2":
-            exportar_horario_professor(
+            menu_exportacao_professor(
                 grades,
             )
-            return
+
+            continue
 
         if opcao == "0":
             print()
-            print("Exportação encerrada.")
+            print("=" * 60)
+            print("EXPORTAÇÃO ENCERRADA")
+            print("=" * 60)
+
             return
 
         print()
-        print("Opção inválida. Escolha 1, 2 ou 0.")
+        print("Opção inválida. " "Escolha 1, 2 ou 0.")
 
 
 def executar() -> None:
@@ -384,7 +436,7 @@ def executar() -> None:
     ):
         grade_valida = auditar_grade(
             grades=solucao,
-            titulo=f"AUDITORIA DA SOLUÇÃO {indice}",
+            titulo=(f"AUDITORIA DA SOLUÇÃO " f"{indice}"),
         )
 
         resultados_auditoria.append(grade_valida)
@@ -400,7 +452,7 @@ def executar() -> None:
     ):
         situacao = "APROVADA" if grade_valida else "REPROVADA"
 
-        print(f"Solução {indice}: {situacao}")
+        print(f"Solução {indice}: " f"{situacao}")
 
     print("=" * 70)
 
@@ -414,7 +466,7 @@ def executar() -> None:
             "A melhor grade selecionada pelo " "otimizador foi reprovada."
         )
 
-    selecionar_tipo_exportacao(
+    menu_exportacao(
         grades,
     )
 
