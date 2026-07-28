@@ -179,14 +179,65 @@ class GeradorEscola:
         aplicador_penalidades.aplicar()
 
         objetivo.aplicar()
+
+    def proibir_solucao(
+        self,
+        grades: dict[str, dict[str, dict[int, str]]],
+    ) -> None:
+        """
+        Impede que o solver reproduza exatamente
+        uma solução já encontrada.
+        """
+
+        variaveis_da_solucao = []
+
+        for turma, grade_turma in grades.items():
+            for dia, grade_dia in grade_turma.items():
+                for aula, professor in grade_dia.items():
+                    chave = (
+                        turma,
+                        professor,
+                        dia,
+                        aula,
+                    )
+
+                    if chave not in self.variaveis:
+                        raise KeyError(
+                            "Variável não encontrada para "
+                            f"{turma}, {professor}, {dia}, "
+                            f"aula {aula}."
+                        )
+
+                    variaveis_da_solucao.append(
+                        self.variaveis[chave]
+                    )
+
+        if not variaveis_da_solucao:
+            raise ValueError(
+                "A solução informada não possui aulas."
+            )
+
+        self.modelo.add(
+            sum(variaveis_da_solucao)
+            <= len(variaveis_da_solucao) - 1
+        )
     
     def resolver(
         self,
+        solucoes_proibidas: list[
+            dict[str, dict[str, dict[int, str]]]
+        ] | None = None,
     ) -> dict[str, dict[str, dict[int, str]]]:
         """
         Resolve o modelo e retorna as grades das turmas.
+
+        Permite impedir a repetição exata de soluções
+        encontradas anteriormente.
         """
         self.montar_modelo()
+
+        for grades in solucoes_proibidas or []:
+            self.proibir_solucao(grades)
 
         self.solver.parameters.max_time_in_seconds = 180
         self.solver.parameters.num_search_workers = 8

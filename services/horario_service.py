@@ -11,7 +11,7 @@ from services.auditoria_service import AuditoriaService
 from solver.auditor import AuditorHorario
 from solver.escola import GeradorEscola
 from solver.gerador import GeradorHorario
-
+from solver.validador_escola import ValidadorEscola
 
 class HorarioService:
     """
@@ -62,6 +62,27 @@ class HorarioService:
 
         gerador = GeradorEscola(lotacoes)
         grades = gerador.resolver()
+
+        validador_inicial = ValidadorEscola(
+            grades=grades,
+            lotacoes=lotacoes,
+        )
+
+        resultado_inicial = validador_inicial.executar()
+
+        print()
+        print("=" * 70)
+        print("AUDITORIA IMEDIATAMENTE APÓS O SOLVER")
+        print("=" * 70)
+        print(f"Resultado: {resultado_inicial}")
+
+        if validador_inicial.erros:
+            for erro in validador_inicial.erros:
+                print(erro)
+        else:
+            print("Grade válida antes da otimização.")
+
+        print("=" * 70)
 
         resultado = AuditoriaService.auditar(
             grades,

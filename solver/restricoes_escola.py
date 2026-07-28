@@ -10,6 +10,10 @@ from typing import Any
 from repository.restricao_repository import (
     RestricaoRepository,
 )
+import os
+
+print("ARQUIVO CARREGADO:")
+print(os.path.abspath(__file__))
 
 RegraRestricao = dict[str, Any]
 
@@ -71,6 +75,12 @@ class AplicadorRestricoesEscola:
         return None
 
     def aplicar(self) -> None:
+
+        print()
+        print("=" * 60)
+        print(">>> APLICADOR DE RESTRIÇÕES EXECUTOU <<<")
+        print("=" * 60)
+
         self.gerador.adicionar_uma_aula_por_horario()
         self.gerador.adicionar_cargas_horarias()
         self.gerador.adicionar_sem_choques()
@@ -82,7 +92,19 @@ class AplicadorRestricoesEscola:
         self,
         tipos: set[str] | None = None,
     ) -> None:
+
+        print(">>> ENTRANDO EM aplicar_restricoes_cadastradas() <<<")
         restricoes = RestricaoRepository.listar()
+
+        print("\nRESTRIÇÕES LIDAS DO REPOSITÓRIO")
+        print("=" * 60)
+
+        for professor, regras in restricoes.items():
+            print(professor)
+            for regra in regras:
+                print("   ", regra)
+
+        print("=" * 60)
 
         for professor_repositorio, regras in restricoes.items():
             professor = self.localizar_nome_lotado(professor_repositorio)
@@ -219,14 +241,23 @@ class AplicadorRestricoesEscola:
         professor: str,
         horarios_permitidos: set[tuple[str, int]],
     ) -> None:
-        """
-        Impede o professor de receber aulas fora dos
-        horários permitidos.
-        """
+
+        print(
+            "MESMO MODELO:",
+            self.modelo is self.gerador.modelo,
+        )
+
+        print(
+            professor,
+            "EXEMPLO HORÁRIOS:",
+            sorted(horarios_permitidos)[:5],
+        )
+
         total_disponivel = len(horarios_permitidos)
 
         carga_total = sum(
-            lotacao.get(professor, 0) for lotacao in self.gerador.lotacoes.values()
+            lotacao.get(professor, 0)
+            for lotacao in self.gerador.lotacoes.values()
         )
 
         print(

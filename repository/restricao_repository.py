@@ -368,7 +368,6 @@ class RestricaoRepository(BaseRepository[Restricao]):
             restricoes,
         )
 
-
     def substituir_horarios_disponiveis(
         self,
         professor_id: int,
@@ -683,6 +682,18 @@ class RestricaoRepository(BaseRepository[Restricao]):
 
         professores = self._buscar_professores_ativos()
 
+        print("\nPROFESSORES ATIVOS")
+        print("=" * 60)
+
+        for p in professores:
+            print(
+                p["id"],
+                p["nome"],
+                p["nome_horario"],
+            )
+
+        print("=" * 60)
+
         for registro_professor in professores:
             professor_id = registro_professor["id"]
 
@@ -736,8 +747,22 @@ class RestricaoRepository(BaseRepository[Restricao]):
 
             restricoes_banco = self.listar_por_professor(professor_id)
 
+            print(
+                f"ID={professor_id} "
+                f"Nome={registro_professor['nome']} "
+                f"Restrições={len(restricoes_banco)}"
+            )
+
+            print(f"{nome_horario}: " f"{len(restricoes_banco)} restrição(ões)")
+
             if restricoes_banco:
                 horarios = self._criar_horarios_do_banco(restricoes_banco)
+
+                print()
+                print(nome_horario)
+                print(sorted(horarios))
+                print(f"TOTAL = {len(horarios)}")
+                print()
 
                 restricoes_professor.append(self.disponibilidade(horarios))
 

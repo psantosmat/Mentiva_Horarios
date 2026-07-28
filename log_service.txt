@@ -1,0 +1,895 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/mnt/c/Projetos_Mentiva/Mentiva_Horarios/testes/teste_horario_service.py", line 32, in <module>
+    executar()
+    ~~~~~~~~^^
+  File "/mnt/c/Projetos_Mentiva/Mentiva_Horarios/testes/teste_horario_service.py", line 9, in executar
+    grade = gerar("2B")
+  File "/mnt/c/Projetos_Mentiva/Mentiva_Horarios/application/gerar_horario.py", line 12, in gerar
+    return HorarioService.gerar_turma(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        codigo_turma
+        ^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/c/Projetos_Mentiva/Mentiva_Horarios/services/horario_service.py", line 31, in gerar_turma
+    AuditorHorario.validar_grade(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        grade=grade,
+        ^^^^^^^^^^^^
+        lotacao=lotacao,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/mnt/c/Projetos_Mentiva/Mentiva_Horarios/solver/auditor.py", line 83, in validar_grade
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Wagner possui 7 aulas na TER. Máximo permitido: 6.
+ARQUIVO CARREGADO:
+/mnt/c/Projetos_Mentiva/Mentiva_Horarios/solver/restricoes_escola.py
+Total das cargas: 35
+Total de horários da turma: 35
+
+PROFESSORES ATIVOS
+============================================================
+19 Ademildo Ademildo
+27 Alessandra Alessandra
+25 Ana Paula Ana Paula
+15 Arielly Arielly
+7 Auxiliadora Auxiliadora
+13 Crispim Crispim
+9 Cristiana Cristiana
+11 Célia Célia
+26 Dulcina Dulcina
+29 Elvis Elvis
+24 Emilene Emilene
+17 Gisélica Gisélica
+16 Helena Helena
+21 Ivan Ivan
+6 Jair Jair
+20 Judokan Judokan
+28 Laécio Laécio
+23 Luana Luana
+8 Mara Mara
+10 Mareny Mareny
+12 Mari Mari
+22 Mariana Mariana
+18 Reginaldo Reginaldo
+14 Wagner Wagner
+============================================================
+Ademildo: 35 restrição(ões)
+
+Ademildo
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 9
+
+Alessandra: 35 restrição(ões)
+
+Alessandra
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 12
+
+Ana Paula: 35 restrição(ões)
+
+Ana Paula
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 21
+
+Arielly: 35 restrição(ões)
+
+Arielly
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Auxiliadora: 35 restrição(ões)
+
+Auxiliadora
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Crispim: 35 restrição(ões)
+
+Crispim
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Cristiana: 35 restrição(ões)
+
+Cristiana
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Célia: 35 restrição(ões)
+
+Célia
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 23
+
+Dulcina: 35 restrição(ões)
+
+Dulcina
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Elvis: 35 restrição(ões)
+
+Elvis
+[('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4)]
+TOTAL = 11
+
+Emilene: 35 restrição(ões)
+
+Emilene
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Gisélica: 35 restrição(ões)
+
+Gisélica
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Helena: 35 restrição(ões)
+
+Helena
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 20
+
+Ivan: 35 restrição(ões)
+
+Ivan
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7)]
+TOTAL = 11
+
+Jair: 35 restrição(ões)
+
+Jair
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 27
+
+Judokan: 35 restrição(ões)
+
+Judokan
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 21
+
+Laécio: 35 restrição(ões)
+
+Laécio
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 9
+
+Luana: 35 restrição(ões)
+
+Luana
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 15
+
+Mara: 35 restrição(ões)
+
+Mara
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 28
+
+Mareny: 35 restrição(ões)
+
+Mareny
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 27
+
+Mari: 35 restrição(ões)
+
+Mari
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Mariana: 35 restrição(ões)
+
+Mariana
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 14
+
+Reginaldo: 35 restrição(ões)
+
+Reginaldo
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Wagner: 0 restrição(ões)
+
+PROFESSORES ATIVOS
+============================================================
+19 Ademildo Ademildo
+27 Alessandra Alessandra
+25 Ana Paula Ana Paula
+15 Arielly Arielly
+7 Auxiliadora Auxiliadora
+13 Crispim Crispim
+9 Cristiana Cristiana
+11 Célia Célia
+26 Dulcina Dulcina
+29 Elvis Elvis
+24 Emilene Emilene
+17 Gisélica Gisélica
+16 Helena Helena
+21 Ivan Ivan
+6 Jair Jair
+20 Judokan Judokan
+28 Laécio Laécio
+23 Luana Luana
+8 Mara Mara
+10 Mareny Mareny
+12 Mari Mari
+22 Mariana Mariana
+18 Reginaldo Reginaldo
+14 Wagner Wagner
+============================================================
+Ademildo: 35 restrição(ões)
+
+Ademildo
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 9
+
+Alessandra: 35 restrição(ões)
+
+Alessandra
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 12
+
+Ana Paula: 35 restrição(ões)
+
+Ana Paula
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 21
+
+Arielly: 35 restrição(ões)
+
+Arielly
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Auxiliadora: 35 restrição(ões)
+
+Auxiliadora
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Crispim: 35 restrição(ões)
+
+Crispim
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Cristiana: 35 restrição(ões)
+
+Cristiana
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Célia: 35 restrição(ões)
+
+Célia
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 23
+
+Dulcina: 35 restrição(ões)
+
+Dulcina
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Elvis: 35 restrição(ões)
+
+Elvis
+[('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4)]
+TOTAL = 11
+
+Emilene: 35 restrição(ões)
+
+Emilene
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Gisélica: 35 restrição(ões)
+
+Gisélica
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Helena: 35 restrição(ões)
+
+Helena
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 20
+
+Ivan: 35 restrição(ões)
+
+Ivan
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7)]
+TOTAL = 11
+
+Jair: 35 restrição(ões)
+
+Jair
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 27
+
+Judokan: 35 restrição(ões)
+
+Judokan
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 21
+
+Laécio: 35 restrição(ões)
+
+Laécio
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 9
+
+Luana: 35 restrição(ões)
+
+Luana
+[('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 15
+
+Mara: 35 restrição(ões)
+
+Mara
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 28
+
+Mareny: 35 restrição(ões)
+
+Mareny
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('quinta', 5), ('quinta', 6), ('quinta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 27
+
+Mari: 35 restrição(ões)
+
+Mari
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('segunda', 5), ('segunda', 6), ('segunda', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4), ('terca', 5), ('terca', 6), ('terca', 7)]
+TOTAL = 28
+
+Mariana: 35 restrição(ões)
+
+Mariana
+[('quarta', 1), ('quarta', 2), ('quarta', 3), ('quarta', 4), ('quarta', 5), ('quarta', 6), ('quarta', 7), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('sexta', 5), ('sexta', 6), ('sexta', 7)]
+TOTAL = 14
+
+Reginaldo: 35 restrição(ões)
+
+Reginaldo
+[('quinta', 1), ('quinta', 2), ('quinta', 3), ('quinta', 4), ('segunda', 1), ('segunda', 2), ('segunda', 3), ('segunda', 4), ('sexta', 1), ('sexta', 2), ('sexta', 3), ('sexta', 4), ('terca', 1), ('terca', 2), ('terca', 3), ('terca', 4)]
+TOTAL = 16
+
+Wagner: 0 restrição(ões)
+
+===== RESTRIÇÕES RECEBIDAS PELO SOLVER =====
+{'Ademildo': [{'maximo': 6, 'tipo': 'maximo_diario'},
+              {'horarios': {('quarta', 5),
+                            ('quarta', 6),
+                            ('quarta', 7),
+                            ('sexta', 5),
+                            ('sexta', 6),
+                            ('sexta', 7),
+                            ('terca', 5),
+                            ('terca', 6),
+                            ('terca', 7)},
+               'tipo': 'disponibilidade'}],
+ 'Alessandra': [{'maximo': 6, 'tipo': 'maximo_diario'},
+                {'horarios': {('quarta', 5),
+                              ('quarta', 6),
+                              ('quarta', 7),
+                              ('segunda', 5),
+                              ('segunda', 6),
+                              ('segunda', 7),
+                              ('sexta', 5),
+                              ('sexta', 6),
+                              ('sexta', 7),
+                              ('terca', 5),
+                              ('terca', 6),
+                              ('terca', 7)},
+                 'tipo': 'disponibilidade'}],
+ 'Ana Paula': [{'maximo': 6, 'tipo': 'maximo_diario'},
+               {'horarios': {('quarta', 1),
+                             ('quarta', 2),
+                             ('quarta', 3),
+                             ('quarta', 4),
+                             ('quarta', 5),
+                             ('quarta', 6),
+                             ('quarta', 7),
+                             ('segunda', 1),
+                             ('segunda', 2),
+                             ('segunda', 3),
+                             ('segunda', 4),
+                             ('segunda', 5),
+                             ('segunda', 6),
+                             ('segunda', 7),
+                             ('sexta', 1),
+                             ('sexta', 2),
+                             ('sexta', 3),
+                             ('sexta', 4),
+                             ('sexta', 5),
+                             ('sexta', 6),
+                             ('sexta', 7)},
+                'tipo': 'disponibilidade'}],
+ 'Arielly': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+             {'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('quarta', 5),
+                           ('quarta', 6),
+                           ('quarta', 7),
+                           ('quinta', 1),
+                           ('quinta', 2),
+                           ('quinta', 3),
+                           ('quinta', 4),
+                           ('quinta', 5),
+                           ('quinta', 6),
+                           ('quinta', 7),
+                           ('sexta', 1),
+                           ('sexta', 2),
+                           ('sexta', 3),
+                           ('sexta', 4),
+                           ('sexta', 5),
+                           ('sexta', 6),
+                           ('sexta', 7),
+                           ('terca', 1),
+                           ('terca', 2),
+                           ('terca', 3),
+                           ('terca', 4),
+                           ('terca', 5),
+                           ('terca', 6),
+                           ('terca', 7)},
+              'tipo': 'disponibilidade'}],
+ 'Auxiliadora': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+                 {'maximo': 6, 'tipo': 'maximo_diario'},
+                 {'horarios': {('quarta', 1),
+                               ('quarta', 2),
+                               ('quarta', 3),
+                               ('quarta', 4),
+                               ('quarta', 5),
+                               ('quarta', 6),
+                               ('quarta', 7),
+                               ('quinta', 1),
+                               ('quinta', 2),
+                               ('quinta', 3),
+                               ('quinta', 4),
+                               ('quinta', 5),
+                               ('quinta', 6),
+                               ('quinta', 7),
+                               ('segunda', 1),
+                               ('segunda', 2),
+                               ('segunda', 3),
+                               ('segunda', 4),
+                               ('segunda', 5),
+                               ('segunda', 6),
+                               ('segunda', 7),
+                               ('terca', 1),
+                               ('terca', 2),
+                               ('terca', 3),
+                               ('terca', 4),
+                               ('terca', 5),
+                               ('terca', 6),
+                               ('terca', 7)},
+                  'tipo': 'disponibilidade'}],
+ 'Crispim': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+             {'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('quarta', 5),
+                           ('quarta', 6),
+                           ('quarta', 7),
+                           ('quinta', 1),
+                           ('quinta', 2),
+                           ('quinta', 3),
+                           ('quinta', 4),
+                           ('quinta', 5),
+                           ('quinta', 6),
+                           ('quinta', 7),
+                           ('sexta', 1),
+                           ('sexta', 2),
+                           ('sexta', 3),
+                           ('sexta', 4),
+                           ('sexta', 5),
+                           ('sexta', 6),
+                           ('sexta', 7),
+                           ('terca', 1),
+                           ('terca', 2),
+                           ('terca', 3),
+                           ('terca', 4),
+                           ('terca', 5),
+                           ('terca', 6),
+                           ('terca', 7)},
+              'tipo': 'disponibilidade'}],
+ 'Cristiana': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+               {'maximo': 6, 'tipo': 'maximo_diario'},
+               {'horarios': {('quinta', 1),
+                             ('quinta', 2),
+                             ('quinta', 3),
+                             ('quinta', 4),
+                             ('quinta', 5),
+                             ('quinta', 6),
+                             ('quinta', 7),
+                             ('segunda', 1),
+                             ('segunda', 2),
+                             ('segunda', 3),
+                             ('segunda', 4),
+                             ('segunda', 5),
+                             ('segunda', 6),
+                             ('segunda', 7),
+                             ('sexta', 1),
+                             ('sexta', 2),
+                             ('sexta', 3),
+                             ('sexta', 4),
+                             ('sexta', 5),
+                             ('sexta', 6),
+                             ('sexta', 7),
+                             ('terca', 1),
+                             ('terca', 2),
+                             ('terca', 3),
+                             ('terca', 4),
+                             ('terca', 5),
+                             ('terca', 6),
+                             ('terca', 7)},
+                'tipo': 'disponibilidade'}],
+ 'Célia': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+           {'maximo': 6, 'tipo': 'maximo_diario'},
+           {'horarios': {('quarta', 1),
+                         ('quarta', 2),
+                         ('quarta', 3),
+                         ('quinta', 1),
+                         ('quinta', 2),
+                         ('quinta', 3),
+                         ('segunda', 1),
+                         ('segunda', 2),
+                         ('segunda', 3),
+                         ('segunda', 4),
+                         ('segunda', 5),
+                         ('segunda', 6),
+                         ('segunda', 7),
+                         ('sexta', 1),
+                         ('sexta', 2),
+                         ('sexta', 3),
+                         ('terca', 1),
+                         ('terca', 2),
+                         ('terca', 3),
+                         ('terca', 4),
+                         ('terca', 5),
+                         ('terca', 6),
+                         ('terca', 7)},
+            'tipo': 'disponibilidade'}],
+ 'Dulcina': [{'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('segunda', 1),
+                           ('segunda', 2),
+                           ('segunda', 3),
+                           ('segunda', 4),
+                           ('sexta', 1),
+                           ('sexta', 2),
+                           ('sexta', 3),
+                           ('sexta', 4),
+                           ('terca', 1),
+                           ('terca', 2),
+                           ('terca', 3),
+                           ('terca', 4)},
+              'tipo': 'disponibilidade'}],
+ 'Elvis': [{'maximo': 6, 'tipo': 'maximo_diario'},
+           {'horarios': {('quinta', 5),
+                         ('quinta', 6),
+                         ('quinta', 7),
+                         ('segunda', 1),
+                         ('segunda', 2),
+                         ('segunda', 3),
+                         ('segunda', 4),
+                         ('sexta', 1),
+                         ('sexta', 2),
+                         ('sexta', 3),
+                         ('sexta', 4)},
+            'tipo': 'disponibilidade'}],
+ 'Emilene': [{'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('quarta', 5),
+                           ('quarta', 6),
+                           ('quarta', 7),
+                           ('quinta', 1),
+                           ('quinta', 2),
+                           ('quinta', 3),
+                           ('quinta', 4),
+                           ('quinta', 5),
+                           ('quinta', 6),
+                           ('quinta', 7),
+                           ('segunda', 1),
+                           ('segunda', 2),
+                           ('segunda', 3),
+                           ('segunda', 4),
+                           ('segunda', 5),
+                           ('segunda', 6),
+                           ('segunda', 7),
+                           ('terca', 1),
+                           ('terca', 2),
+                           ('terca', 3),
+                           ('terca', 4),
+                           ('terca', 5),
+                           ('terca', 6),
+                           ('terca', 7)},
+              'tipo': 'disponibilidade'}],
+ 'Gisélica': [{'maximo': 6, 'tipo': 'maximo_diario'},
+              {'horarios': {('quinta', 1),
+                            ('quinta', 2),
+                            ('quinta', 3),
+                            ('quinta', 4),
+                            ('segunda', 1),
+                            ('segunda', 2),
+                            ('segunda', 3),
+                            ('segunda', 4),
+                            ('sexta', 1),
+                            ('sexta', 2),
+                            ('sexta', 3),
+                            ('sexta', 4),
+                            ('terca', 1),
+                            ('terca', 2),
+                            ('terca', 3),
+                            ('terca', 4)},
+               'tipo': 'disponibilidade'}],
+ 'Helena': [{'maximo': 6, 'tipo': 'maximo_diario'},
+            {'horarios': {('quarta', 1),
+                          ('quarta', 2),
+                          ('quarta', 3),
+                          ('quarta', 4),
+                          ('quinta', 1),
+                          ('quinta', 2),
+                          ('quinta', 3),
+                          ('quinta', 4),
+                          ('segunda', 1),
+                          ('segunda', 2),
+                          ('segunda', 3),
+                          ('segunda', 4),
+                          ('sexta', 1),
+                          ('sexta', 2),
+                          ('sexta', 3),
+                          ('sexta', 4),
+                          ('terca', 1),
+                          ('terca', 2),
+                          ('terca', 3),
+                          ('terca', 4)},
+             'tipo': 'disponibilidade'}],
+ 'Ivan': [{'maximo': 6, 'tipo': 'maximo_diario'},
+          {'horarios': {('quarta', 1),
+                        ('quarta', 2),
+                        ('quarta', 3),
+                        ('quarta', 4),
+                        ('segunda', 1),
+                        ('segunda', 2),
+                        ('segunda', 3),
+                        ('segunda', 4),
+                        ('segunda', 5),
+                        ('segunda', 6),
+                        ('segunda', 7)},
+           'tipo': 'disponibilidade'}],
+ 'Jair': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+          {'maximo': 6, 'tipo': 'maximo_diario'},
+          {'horarios': {('quarta', 1),
+                        ('quarta', 2),
+                        ('quarta', 3),
+                        ('quarta', 4),
+                        ('quarta', 5),
+                        ('quarta', 6),
+                        ('quarta', 7),
+                        ('quinta', 1),
+                        ('quinta', 2),
+                        ('quinta', 3),
+                        ('quinta', 4),
+                        ('quinta', 5),
+                        ('quinta', 6),
+                        ('quinta', 7),
+                        ('sexta', 1),
+                        ('sexta', 2),
+                        ('sexta', 3),
+                        ('sexta', 4),
+                        ('sexta', 5),
+                        ('sexta', 6),
+                        ('sexta', 7),
+                        ('terca', 2),
+                        ('terca', 3),
+                        ('terca', 4),
+                        ('terca', 5),
+                        ('terca', 6),
+                        ('terca', 7)},
+           'tipo': 'disponibilidade'}],
+ 'Judokan': [{'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('quinta', 1),
+                           ('quinta', 2),
+                           ('quinta', 3),
+                           ('quinta', 4),
+                           ('quinta', 5),
+                           ('quinta', 6),
+                           ('quinta', 7),
+                           ('segunda', 5),
+                           ('segunda', 6),
+                           ('segunda', 7),
+                           ('terca', 1),
+                           ('terca', 2),
+                           ('terca', 3),
+                           ('terca', 4),
+                           ('terca', 5),
+                           ('terca', 6),
+                           ('terca', 7)},
+              'tipo': 'disponibilidade'}],
+ 'Laécio': [{'maximo': 6, 'tipo': 'maximo_diario'},
+            {'horarios': {('quarta', 5),
+                          ('quarta', 6),
+                          ('quarta', 7),
+                          ('quinta', 5),
+                          ('quinta', 6),
+                          ('quinta', 7),
+                          ('terca', 5),
+                          ('terca', 6),
+                          ('terca', 7)},
+             'tipo': 'disponibilidade'}],
+ 'Luana': [{'maximo': 6, 'tipo': 'maximo_diario'},
+           {'horarios': {('quarta', 5),
+                         ('quarta', 6),
+                         ('quarta', 7),
+                         ('quinta', 5),
+                         ('quinta', 6),
+                         ('quinta', 7),
+                         ('segunda', 5),
+                         ('segunda', 6),
+                         ('segunda', 7),
+                         ('sexta', 5),
+                         ('sexta', 6),
+                         ('sexta', 7),
+                         ('terca', 5),
+                         ('terca', 6),
+                         ('terca', 7)},
+            'tipo': 'disponibilidade'}],
+ 'Mara': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+          {'maximo': 6, 'tipo': 'maximo_diario'},
+          {'horarios': {('quarta', 1),
+                        ('quarta', 2),
+                        ('quarta', 3),
+                        ('quarta', 4),
+                        ('quarta', 5),
+                        ('quarta', 6),
+                        ('quarta', 7),
+                        ('quinta', 1),
+                        ('quinta', 2),
+                        ('quinta', 3),
+                        ('quinta', 4),
+                        ('quinta', 5),
+                        ('quinta', 6),
+                        ('quinta', 7),
+                        ('segunda', 1),
+                        ('segunda', 2),
+                        ('segunda', 3),
+                        ('segunda', 4),
+                        ('segunda', 5),
+                        ('segunda', 6),
+                        ('segunda', 7),
+                        ('sexta', 1),
+                        ('sexta', 2),
+                        ('sexta', 3),
+                        ('sexta', 4),
+                        ('sexta', 5),
+                        ('sexta', 6),
+                        ('sexta', 7)},
+           'tipo': 'disponibilidade'}],
+ 'Mareny': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+            {'maximo': 6, 'tipo': 'maximo_diario'},
+            {'horarios': {('quarta', 1),
+                          ('quarta', 2),
+                          ('quarta', 3),
+                          ('quarta', 4),
+                          ('quarta', 5),
+                          ('quarta', 6),
+                          ('quarta', 7),
+                          ('quinta', 5),
+                          ('quinta', 6),
+                          ('quinta', 7),
+                          ('segunda', 1),
+                          ('segunda', 2),
+                          ('segunda', 3),
+                          ('segunda', 4),
+                          ('segunda', 5),
+                          ('segunda', 6),
+                          ('segunda', 7),
+                          ('sexta', 5),
+                          ('sexta', 6),
+                          ('sexta', 7),
+                          ('terca', 1),
+                          ('terca', 2),
+                          ('terca', 3),
+                          ('terca', 4),
+                          ('terca', 5),
+                          ('terca', 6),
+                          ('terca', 7)},
+             'tipo': 'disponibilidade'}],
+ 'Mari': [{'maximo': 16, 'minimo': 12, 'tipo': 'pp_base'},
+          {'maximo': 6, 'tipo': 'maximo_diario'},
+          {'horarios': {('quarta', 1),
+                        ('quarta', 2),
+                        ('quarta', 3),
+                        ('quarta', 4),
+                        ('quarta', 5),
+                        ('quarta', 6),
+                        ('quarta', 7),
+                        ('segunda', 1),
+                        ('segunda', 2),
+                        ('segunda', 3),
+                        ('segunda', 4),
+                        ('segunda', 5),
+                        ('segunda', 6),
+                        ('segunda', 7),
+                        ('sexta', 1),
+                        ('sexta', 2),
+                        ('sexta', 3),
+                        ('sexta', 4),
+                        ('sexta', 5),
+                        ('sexta', 6),
+                        ('sexta', 7),
+                        ('terca', 1),
+                        ('terca', 2),
+                        ('terca', 3),
+                        ('terca', 4),
+                        ('terca', 5),
+                        ('terca', 6),
+                        ('terca', 7)},
+           'tipo': 'disponibilidade'}],
+ 'Mariana': [{'maximo': 6, 'tipo': 'maximo_diario'},
+             {'horarios': {('quarta', 1),
+                           ('quarta', 2),
+                           ('quarta', 3),
+                           ('quarta', 4),
+                           ('quarta', 5),
+                           ('quarta', 6),
+                           ('quarta', 7),
+                           ('sexta', 1),
+                           ('sexta', 2),
+                           ('sexta', 3),
+                           ('sexta', 4),
+                           ('sexta', 5),
+                           ('sexta', 6),
+                           ('sexta', 7)},
+              'tipo': 'disponibilidade'}],
+ 'Reginaldo': [{'maximo': 6, 'tipo': 'maximo_diario'},
+               {'horarios': {('quinta', 1),
+                             ('quinta', 2),
+                             ('quinta', 3),
+                             ('quinta', 4),
+                             ('segunda', 1),
+                             ('segunda', 2),
+                             ('segunda', 3),
+                             ('segunda', 4),
+                             ('sexta', 1),
+                             ('sexta', 2),
+                             ('sexta', 3),
+                             ('sexta', 4),
+                             ('terca', 1),
+                             ('terca', 2),
+                             ('terca', 3),
+                             ('terca', 4)},
+                'tipo': 'disponibilidade'}],
+ 'Wagner': [{'maximo': 20, 'minimo': 12, 'tipo': 'pp_base'},
+            {'maximo': 6, 'tipo': 'maximo_diario'}]}
+===========================================
+
+
+RESULTADO DO SOLVER
+Status: OPTIMAL
