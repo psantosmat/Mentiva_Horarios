@@ -42,6 +42,7 @@ class MenuLateral(ctk.CTkFrame):
             "Disponibilidades",
             "Restrições",
             "Horários",
+            "Visualização",
             "Consultas",
             "Exportações",
             "Configurações",

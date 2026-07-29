@@ -4,6 +4,7 @@ Janela principal do Mentiva Horários.
 
 import customtkinter as ctk
 
+from application.gerar_horario import gerar_escola
 from interface.componentes.menu_lateral import MenuLateral
 from interface.paginas.consultas import ConsultasPage
 from interface.paginas.dashboard import DashboardPage
@@ -11,10 +12,10 @@ from interface.paginas.exportacao import ExportacaoPage
 from interface.paginas.professores import ProfessoresPage
 from interface.paginas.restricoes import RestricoesPage
 from interface.paginas.turmas import TurmasPage
+from interface.paginas.visualizacao import VisualizacaoPage
 from interface.tema import COR_FUNDO
 from interface.tema import configurar_tema
 
-from application.gerar_horario import gerar_escola
 
 class MentivaApp(ctk.CTk):
 
@@ -37,7 +38,7 @@ class MentivaApp(ctk.CTk):
             fg_color=COR_FUNDO,
         )
 
-        # Horário atualmente gerado pelo sistema
+        # Horário atualmente gerado pelo sistema.
         self.grades_atuais: dict = {}
 
         self.grid_columnconfigure(
@@ -103,6 +104,12 @@ class MentivaApp(ctk.CTk):
             )
         )
 
+        self.menu.botoes["Visualização"].configure(
+            command=lambda: self.abrir_pagina(
+                VisualizacaoPage,
+            )
+        )
+
         self.menu.botoes["Consultas"].configure(
             command=lambda: self.abrir_pagina(
                 ConsultasPage,
@@ -115,6 +122,32 @@ class MentivaApp(ctk.CTk):
             )
         )
 
+    def gerar_novo_horario(
+        self,
+    ) -> dict:
+        """
+        Gera novamente os horários utilizando
+        os dados atuais cadastrados no sistema.
+        """
+
+        print("Gerando novo horário...")
+
+        novas_grades = gerar_escola()
+
+        # Mantém o mesmo dicionário compartilhado
+        # entre Visualização e Exportação.
+        self.grades_atuais.clear()
+
+        self.grades_atuais.update(
+            novas_grades,
+        )
+
+        print(
+            f"Novo horário gerado com sucesso: " f"{len(self.grades_atuais)} grade(s)."
+        )
+
+        return self.grades_atuais
+
     def abrir_pagina(
         self,
         pagina,
@@ -123,38 +156,50 @@ class MentivaApp(ctk.CTk):
         Fecha a página atual e abre a página selecionada.
         """
 
-        if pagina is ExportacaoPage:
+        if pagina in (
+            ExportacaoPage,
+            VisualizacaoPage,
+        ):
 
-            print("Abrindo página de exportações.")
+            print(f"Abrindo página: {pagina.__name__}.")
 
             if not self.grades_atuais:
 
                 try:
-                    self.grades_atuais = gerar_escola()
+                    novas_grades = gerar_escola()
 
-                    print(
-                        f"Geração concluída: "
-                        f"{len(self.grades_atuais)} grade(s)."
+                    self.grades_atuais.clear()
+
+                    self.grades_atuais.update(
+                        novas_grades,
                     )
+
+                    print(f"Geração concluída: " f"{len(self.grades_atuais)} grade(s).")
 
                 except Exception as erro:
-                    print(
-                        f"{type(erro).__name__}: {erro}"
-                    )
+                    print(f"{type(erro).__name__}: {erro}")
                     return
 
             else:
-                print(
-                    f"Grades já armazenadas: "
-                    f"{len(self.grades_atuais)}"
+                print(f"Grades já armazenadas: " f"{len(self.grades_atuais)}")
+
+            if pagina is VisualizacaoPage:
+
+                nova_area = VisualizacaoPage(
+                    self,
+                    grades=self.grades_atuais,
+                    on_gerar_novo=self.gerar_novo_horario,
                 )
 
-            nova_area = pagina(
-                self,
-                grades=self.grades_atuais,
-            )
+            else:
+
+                nova_area = ExportacaoPage(
+                    self,
+                    grades=self.grades_atuais,
+                )
 
         else:
+
             nova_area = pagina(
                 self,
             )
