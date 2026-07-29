@@ -2,6 +2,8 @@
 Exportação do horário geral da escola.
 """
 
+from time import perf_counter
+
 from openpyxl.styles import Alignment
 from openpyxl.styles import Border
 from openpyxl.styles import Font
@@ -14,6 +16,9 @@ from exportacao.exportador_excel import (
 )
 from exportacao.exportador_turma import (
     ExportadorHorarioTurma,
+)
+from modelos.resultado_exportacao import (
+    ResultadoExportacao,
 )
 
 
@@ -63,25 +68,54 @@ class ExportadorHorarioGeral:
     def exportar(
         self,
         caminho: str,
-    ) -> None:
+    ) -> ResultadoExportacao:
         """
         Monta e salva o horário geral.
+
+        Retorna o resultado padronizado
+        da exportação.
         """
 
-        self._configurar_planilha()
-        self._criar_titulo()
-        self._criar_cabecalho()
-        self._preencher_horarios()
-        self._ajustar_dimensoes()
+        inicio = perf_counter()
 
-        exportador_turmas = ExportadorHorarioTurma(
-            workbook=self._workbook,
-            grades=self._grades,
-        )
+        try:
+            self._configurar_planilha()
+            self._criar_titulo()
+            self._criar_cabecalho()
+            self._preencher_horarios()
+            self._ajustar_dimensoes()
 
-        exportador_turmas.criar_planilhas()
+            exportador_turmas = ExportadorHorarioTurma(
+                workbook=self._workbook,
+                grades=self._grades,
+            )
 
-        self._exportador.salvar(caminho)
+            exportador_turmas.criar_planilhas()
+
+            self._exportador.salvar(caminho)
+
+            tempo_execucao = perf_counter() - inicio
+
+            return ResultadoExportacao(
+                sucesso=True,
+                mensagem=("Horário geral exportado com sucesso."),
+                arquivos_gerados=1,
+                destino=str(caminho),
+                tempo_execucao=tempo_execucao,
+            )
+
+        except Exception as erro:
+            tempo_execucao = perf_counter() - inicio
+
+            return ResultadoExportacao(
+                sucesso=False,
+                mensagem=(
+                    "Não foi possível exportar o horário geral. " f"Detalhes: {erro}"
+                ),
+                arquivos_gerados=0,
+                destino=str(caminho),
+                tempo_execucao=tempo_execucao,
+            )
 
     def _configurar_planilha(
         self,
@@ -355,4 +389,4 @@ class ExportadorHorarioGeral:
 
         ultima_coluna = get_column_letter(quantidade_colunas)
 
-        self._planilha.print_area = f"A1:{ultima_coluna}" f"{ultima_linha}"
+        self._planilha.print_area = f"A1:{ultima_coluna}{ultima_linha}"

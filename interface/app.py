@@ -7,12 +7,14 @@ import customtkinter as ctk
 from interface.componentes.menu_lateral import MenuLateral
 from interface.paginas.consultas import ConsultasPage
 from interface.paginas.dashboard import DashboardPage
+from interface.paginas.exportacao import ExportacaoPage
 from interface.paginas.professores import ProfessoresPage
 from interface.paginas.restricoes import RestricoesPage
 from interface.paginas.turmas import TurmasPage
 from interface.tema import COR_FUNDO
 from interface.tema import configurar_tema
 
+from application.gerar_horario import gerar_escola
 
 class MentivaApp(ctk.CTk):
 
@@ -34,6 +36,9 @@ class MentivaApp(ctk.CTk):
         self.configure(
             fg_color=COR_FUNDO,
         )
+
+        # Horário atualmente gerado pelo sistema
+        self.grades_atuais: dict = {}
 
         self.grid_columnconfigure(
             1,
@@ -67,44 +72,96 @@ class MentivaApp(ctk.CTk):
 
         self._configurar_menu()
 
-    def _configurar_menu(self):
+    def _configurar_menu(
+        self,
+    ) -> None:
         """
         Liga os botões do menu às páginas.
         """
 
         self.menu.botoes["Dashboard"].configure(
-            command=lambda: self.abrir_pagina(DashboardPage)
+            command=lambda: self.abrir_pagina(
+                DashboardPage,
+            )
         )
 
         self.menu.botoes["Professores"].configure(
-            command=lambda: self.abrir_pagina(ProfessoresPage)
+            command=lambda: self.abrir_pagina(
+                ProfessoresPage,
+            )
         )
 
         self.menu.botoes["Turmas"].configure(
-            command=lambda: self.abrir_pagina(TurmasPage)
+            command=lambda: self.abrir_pagina(
+                TurmasPage,
+            )
         )
 
         self.menu.botoes["Restrições"].configure(
-            command=lambda: self.abrir_pagina(RestricoesPage)
+            command=lambda: self.abrir_pagina(
+                RestricoesPage,
+            )
         )
 
         self.menu.botoes["Consultas"].configure(
-            command=lambda: self.abrir_pagina(ConsultasPage)
+            command=lambda: self.abrir_pagina(
+                ConsultasPage,
+            )
+        )
+
+        self.menu.botoes["Exportações"].configure(
+            command=lambda: self.abrir_pagina(
+                ExportacaoPage,
+            )
         )
 
     def abrir_pagina(
         self,
         pagina,
-    ):
+    ) -> None:
         """
         Fecha a página atual e abre a página selecionada.
         """
 
+        if pagina is ExportacaoPage:
+
+            print("Abrindo página de exportações.")
+
+            if not self.grades_atuais:
+
+                try:
+                    self.grades_atuais = gerar_escola()
+
+                    print(
+                        f"Geração concluída: "
+                        f"{len(self.grades_atuais)} grade(s)."
+                    )
+
+                except Exception as erro:
+                    print(
+                        f"{type(erro).__name__}: {erro}"
+                    )
+                    return
+
+            else:
+                print(
+                    f"Grades já armazenadas: "
+                    f"{len(self.grades_atuais)}"
+                )
+
+            nova_area = pagina(
+                self,
+                grades=self.grades_atuais,
+            )
+
+        else:
+            nova_area = pagina(
+                self,
+            )
+
         self.area.destroy()
 
-        self.area = pagina(
-            self,
-        )
+        self.area = nova_area
 
         self.area.grid(
             row=0,
@@ -113,7 +170,7 @@ class MentivaApp(ctk.CTk):
         )
 
 
-def main():
+def main() -> None:
 
     app = MentivaApp()
 

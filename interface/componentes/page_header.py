@@ -9,17 +9,28 @@ import customtkinter as ctk
 
 class PageHeader(ctk.CTkFrame):
     """
-    Cabeçalho padrão utilizado em todas as páginas do sistema.
+    Cabeçalho padrão utilizado nas páginas do sistema.
     """
 
     def __init__(
         self,
-        master,
+        master: ctk.CTkBaseClass,
         titulo: str,
         subtitulo: str,
         texto_botao: str | None = None,
-        comando_botao: Callable | None = None,
-    ):
+        comando_botao: Callable[[], None] | None = None,
+    ) -> None:
+        """
+        Inicializa o cabeçalho da página.
+
+        Args:
+            master: Componente pai.
+            titulo: Título principal da página.
+            subtitulo: Texto complementar exibido abaixo do título.
+            texto_botao: Texto do botão de ação opcional.
+            comando_botao: Função executada pelo botão de ação.
+        """
+
         super().__init__(
             master,
             fg_color="transparent",
@@ -63,8 +74,7 @@ class PageHeader(ctk.CTkFrame):
             pady=(2, 0),
         )
 
-        if texto_botao and comando_botao:
-
+        if texto_botao is not None and comando_botao is not None:
             botao = ctk.CTkButton(
                 self,
                 text=texto_botao,
@@ -77,5 +87,6 @@ class PageHeader(ctk.CTkFrame):
             botao.grid(
                 row=0,
                 column=1,
+                padx=(20, 0),
                 sticky="e",
             )

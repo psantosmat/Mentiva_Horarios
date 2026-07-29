@@ -2,6 +2,8 @@
 Exportação do horário individual de um professor.
 """
 
+from time import perf_counter
+
 from openpyxl.styles import Alignment
 from openpyxl.styles import Border
 from openpyxl.styles import Font
@@ -9,6 +11,7 @@ from openpyxl.styles import PatternFill
 from openpyxl.styles import Side
 
 from exportacao.exportador_excel import ExportadorExcel
+from modelos.resultado_exportacao import ResultadoExportacao
 
 
 class ExportadorHorarioProfessor:
@@ -63,20 +66,53 @@ class ExportadorHorarioProfessor:
     def exportar(
         self,
         caminho: str,
-    ) -> None:
+    ) -> ResultadoExportacao:
         """
         Monta e salva o horário individual
         do professor.
+
+        Retorna o resultado padronizado
+        da exportação.
         """
 
-        self._validar_professor()
-        self._configurar_planilha()
-        self._criar_titulo()
-        self._criar_cabecalho()
-        self._preencher_horarios()
-        self._ajustar_dimensoes()
+        inicio = perf_counter()
 
-        self._exportador.salvar(caminho)
+        try:
+            self._validar_professor()
+            self._configurar_planilha()
+            self._criar_titulo()
+            self._criar_cabecalho()
+            self._preencher_horarios()
+            self._ajustar_dimensoes()
+
+            self._exportador.salvar(caminho)
+
+            tempo_execucao = perf_counter() - inicio
+
+            return ResultadoExportacao(
+                sucesso=True,
+                mensagem=(
+                    f"Horário do professor " f"{self._professor} exportado com sucesso."
+                ),
+                arquivos_gerados=1,
+                destino=str(caminho),
+                tempo_execucao=tempo_execucao,
+            )
+
+        except Exception as erro:
+            tempo_execucao = perf_counter() - inicio
+
+            return ResultadoExportacao(
+                sucesso=False,
+                mensagem=(
+                    f"Não foi possível exportar o horário "
+                    f"do professor {self._professor}. "
+                    f"Detalhes: {erro}"
+                ),
+                arquivos_gerados=0,
+                destino=str(caminho),
+                tempo_execucao=tempo_execucao,
+            )
 
     def _validar_professor(
         self,
@@ -188,7 +224,7 @@ class ExportadorHorarioProfessor:
         subtitulo = self._planilha.cell(
             row=2,
             column=1,
-            value=f"Horário do Professor: {self._professor}",
+            value=(f"Horário do Professor: " f"{self._professor}"),
         )
 
         subtitulo.font = Font(
