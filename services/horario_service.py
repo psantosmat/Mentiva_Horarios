@@ -6,12 +6,13 @@ from auditoria import (
     AuditorViabilidade,
     ContextoAuditoria,
 )
-from repository.lotacao_repository import LotacaoRepository
+
 from services.auditoria_service import AuditoriaService
 from solver.auditor import AuditorHorario
 from solver.escola import GeradorEscola
 from solver.gerador import GeradorHorario
 from solver.validador_escola import ValidadorEscola
+from services.lotacao_service import LotacaoService
 
 class HorarioService:
     """
@@ -23,7 +24,18 @@ class HorarioService:
         """
         Gera e audita o horário de uma turma.
         """
-        lotacao = LotacaoRepository.lotacao_solver(codigo_turma)
+        lotacao_service = LotacaoService()
+
+        lotacoes = (
+            lotacao_service.obter_lotacoes_para_geracao()
+        )
+
+        if codigo_turma not in lotacoes:
+            raise ValueError(
+                f"A turma {codigo_turma} não possui lotação cadastrada."
+            )
+
+        lotacao = lotacoes[codigo_turma]
 
         gerador = GeradorHorario(lotacao)
         grade = gerador.resolver()
@@ -42,7 +54,11 @@ class HorarioService:
         """
         print(">>> HORÁRIO SERVICE EXECUTADO <<<")
 
-        lotacoes = LotacaoRepository.lotacoes_solver()
+        lotacao_service = LotacaoService()
+
+        lotacoes = (
+            lotacao_service.obter_lotacoes_para_geracao()
+        )
 
         HorarioService._executar_auditoria_viabilidade(
             lotacoes

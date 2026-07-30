@@ -8,6 +8,9 @@ import customtkinter as ctk
 
 from interface.componentes.grade_horario import DIAS
 from interface.componentes.grade_horario import GradeHorario
+from modelos import AulaSelecionada
+from interface.janelas.confirmar_troca import ConfirmarTrocaDialog
+from services import TrocaAulasService
 
 
 class VisualizacaoPage(ctk.CTkFrame):
@@ -29,6 +32,8 @@ class VisualizacaoPage(ctk.CTkFrame):
         self._on_gerar_novo = on_gerar_novo
 
         self._professores = self._listar_professores()
+
+        self._primeira_aula = None
 
         self.grid_columnconfigure(
             0,
@@ -135,6 +140,7 @@ class VisualizacaoPage(ctk.CTkFrame):
 
         self.grade = GradeHorario(
             self,
+            on_click=self._clicar_celula,
         )
 
         self.grade.pack(
@@ -149,6 +155,111 @@ class VisualizacaoPage(ctk.CTkFrame):
         )
 
         self._carregar_turmas()
+
+    from modelos import AulaSelecionada
+
+    def _clicar_celula(
+        self,
+        dia: str,
+        aula: int,
+        professor_atual: str,
+    ) -> None:
+        """
+        Controla a seleção das aulas para
+        futura troca.
+        """
+
+        if self.combo_modo.get() != "Turma":
+
+            self.label_status.configure(
+                text=(
+                    "A troca somente está disponível "
+                    "na visualização por turma."
+                ),
+            )
+
+            return
+
+        turma = self.combo_selecao.get()
+
+        if turma not in self._grades:
+            return
+
+        if self._primeira_aula is None:
+
+            self._primeira_aula = AulaSelecionada(
+                turma=turma,
+                dia=dia,
+                aula=aula,
+                professor=professor_atual,
+            )
+
+            self.grade.selecionar_celula(
+                dia,
+                aula,
+            )
+
+            self.label_status.configure(
+                text=(
+                    "Primeira aula selecionada. "
+                    "Clique na segunda aula."
+                ),
+            )
+
+            return
+
+        segunda_aula = AulaSelecionada(
+            turma=turma,
+            dia=dia,
+            aula=aula,
+            professor=professor_atual,
+        )
+
+        ConfirmarTrocaDialog(
+            master=self,
+            aula_origem=self._primeira_aula,
+            aula_destino=segunda_aula,
+            on_confirmar=lambda: self._executar_troca(
+                self._primeira_aula,
+                segunda_aula,
+            ),
+            on_cancelar=self._cancelar_troca,
+        )
+
+    def _salvar_aula(
+        self,
+        turma: str,
+        dia: str,
+        aula: int,
+        novo_professor: str,
+    ) -> None:
+        """
+        Atualiza uma aula da grade.
+        """
+
+        self._grades[turma][dia][aula] = novo_professor
+
+        self._professores = self._listar_professores()
+
+        self._exibir_turma(
+            turma,
+        )
+
+        self.label_status.configure(
+            text=(
+                f"{turma} - {dia} - "
+                f"{aula}ª aula atualizada para "
+                f"{novo_professor}."
+            ),
+        )
+
+        print(
+            "Aula alterada:",
+            turma,
+            dia,
+            aula,
+            novo_professor,
+        )
 
     def _gerar_novo_horario(
         self,
@@ -202,7 +313,7 @@ class VisualizacaoPage(ctk.CTkFrame):
 
         except Exception as erro:
             self.label_status.configure(
-                text=(f"Não foi possível gerar o horário: " f"{erro}"),
+                text=("Não foi possível gerar o horário: " f"{erro}"),
             )
 
         finally:
@@ -245,6 +356,10 @@ class VisualizacaoPage(ctk.CTkFrame):
         Alterna entre a visualização por turma
         e por professor.
         """
+
+        self.label_status.configure(
+            text="",
+        )
 
         if modo == "Professor":
             self._carregar_professores()
@@ -339,6 +454,10 @@ class VisualizacaoPage(ctk.CTkFrame):
         Atualiza a grade conforme o item selecionado.
         """
 
+        self.label_status.configure(
+            text="",
+        )
+
         modo = self.combo_modo.get()
 
         if modo == "Professor":
@@ -397,3 +516,53 @@ class VisualizacaoPage(ctk.CTkFrame):
         self.grade.exibir(
             grade_professor,
         )
+
+    def _executar_troca(
+        self,
+        origem,
+        destino,
+    ) -> None:
+        """
+        Executa a troca das aulas.
+        """
+
+        erros = TrocaAulasService().trocar(
+            self._grades,
+            origem,
+            destino,
+        )
+
+        self.grade.limpar_selecao()
+        self._primeira_aula = None
+
+        if erros:
+
+            self.label_status.configure(
+                text=erros[0],
+            )
+
+            return
+
+        self._professores = self._listar_professores()
+
+        self._exibir_turma(
+            self.combo_selecao.get(),
+        )
+
+        self.label_status.configure(
+            text="Troca realizada com sucesso.",
+        )
+
+    def _cancelar_troca(
+            self,
+        ) -> None:
+            """
+            Cancela a seleção das aulas.
+            """
+
+            self.grade.limpar_selecao()
+            self._primeira_aula = None
+
+            self.label_status.configure(
+                text="Troca cancelada."
+            )

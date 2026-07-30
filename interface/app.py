@@ -9,6 +9,7 @@ from interface.componentes.menu_lateral import MenuLateral
 from interface.paginas.consultas import ConsultasPage
 from interface.paginas.dashboard import DashboardPage
 from interface.paginas.exportacao import ExportacaoPage
+from interface.paginas.lotacoes import LotacoesPage
 from interface.paginas.professores import ProfessoresPage
 from interface.paginas.restricoes import RestricoesPage
 from interface.paginas.turmas import TurmasPage
@@ -19,7 +20,9 @@ from interface.tema import configurar_tema
 
 class MentivaApp(ctk.CTk):
 
-    def __init__(self):
+    def __init__(
+        self,
+    ):
 
         super().__init__()
 
@@ -98,6 +101,12 @@ class MentivaApp(ctk.CTk):
             )
         )
 
+        self.menu.botoes["Lotações"].configure(
+            command=lambda: self.abrir_pagina(
+                LotacoesPage,
+            )
+        )
+
         self.menu.botoes["Restrições"].configure(
             command=lambda: self.abrir_pagina(
                 RestricoesPage,
@@ -143,7 +152,9 @@ class MentivaApp(ctk.CTk):
         )
 
         print(
-            f"Novo horário gerado com sucesso: " f"{len(self.grades_atuais)} grade(s)."
+            "Novo horário gerado com sucesso: "
+            f"{len(self.grades_atuais)} "
+            "grade(s)."
         )
 
         return self.grades_atuais
@@ -153,7 +164,8 @@ class MentivaApp(ctk.CTk):
         pagina,
     ) -> None:
         """
-        Fecha a página atual e abre a página selecionada.
+        Fecha a página atual e abre
+        a página selecionada.
         """
 
         if pagina in (
@@ -161,7 +173,7 @@ class MentivaApp(ctk.CTk):
             VisualizacaoPage,
         ):
 
-            print(f"Abrindo página: {pagina.__name__}.")
+            print(f"Abrindo página: " f"{pagina.__name__}.")
 
             if not self.grades_atuais:
 
@@ -174,21 +186,24 @@ class MentivaApp(ctk.CTk):
                         novas_grades,
                     )
 
-                    print(f"Geração concluída: " f"{len(self.grades_atuais)} grade(s).")
+                    print(
+                        "Geração concluída: " f"{len(self.grades_atuais)} " "grade(s)."
+                    )
 
                 except Exception as erro:
-                    print(f"{type(erro).__name__}: {erro}")
+                    print(f"{type(erro).__name__}: " f"{erro}")
+
                     return
 
             else:
-                print(f"Grades já armazenadas: " f"{len(self.grades_atuais)}")
+                print("Grades já armazenadas: " f"{len(self.grades_atuais)}")
 
             if pagina is VisualizacaoPage:
 
                 nova_area = VisualizacaoPage(
                     self,
                     grades=self.grades_atuais,
-                    on_gerar_novo=self.gerar_novo_horario,
+                    on_gerar_novo=(self.gerar_novo_horario),
                 )
 
             else:

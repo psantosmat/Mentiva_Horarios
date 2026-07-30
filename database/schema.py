@@ -175,6 +175,54 @@ def criar_schema() -> None:
             """)
 
         # ==========================================================
+        # LOTAÇÕES
+        # ==========================================================
+
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS lotacoes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                turma_id INTEGER NOT NULL,
+                professor_id INTEGER NOT NULL,
+                quantidade INTEGER NOT NULL,
+
+                FOREIGN KEY (turma_id)
+                    REFERENCES turmas(id)
+                    ON UPDATE CASCADE
+                    ON DELETE CASCADE,
+
+                FOREIGN KEY (professor_id)
+                    REFERENCES professores(id)
+                    ON UPDATE CASCADE
+                    ON DELETE CASCADE,
+
+                CHECK (
+                    quantidade > 0
+                ),
+
+                UNIQUE (
+                    turma_id,
+                    professor_id
+                )
+            );
+            """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+                idx_lotacoes_turma
+            ON lotacoes (
+                turma_id
+            );
+            """)
+
+        cursor.execute("""
+            CREATE INDEX IF NOT EXISTS
+                idx_lotacoes_professor
+            ON lotacoes (
+                professor_id
+            );
+            """)
+
+        # ==========================================================
         # RESTRIÇÕES DE DISPONIBILIDADE
         # ==========================================================
 

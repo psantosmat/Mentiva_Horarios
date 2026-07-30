@@ -206,9 +206,9 @@ class TurmaRepository(
 
         if apenas_ativas:
             sql += """
-                WHERE situacao = ?
+                WHERE UPPER(TRIM(situacao)) = ?
             """
-            parametros = ("Ativa",)
+            parametros = ("ATIVA",)
 
         sql += """
             ORDER BY codigo

@@ -8,7 +8,6 @@ from typing import TypeVar
 
 from database.conexao import ConexaoBanco
 
-
 T = TypeVar("T")
 
 

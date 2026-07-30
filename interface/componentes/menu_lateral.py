@@ -27,11 +27,17 @@ class MenuLateral(ctk.CTkFrame):
         titulo = ctk.CTkLabel(
             self,
             text="MENTIVA",
-            font=("Segoe UI", 22, "bold"),
+            font=(
+                "Segoe UI",
+                22,
+                "bold",
+            ),
             text_color=COR_TEXTO,
         )
 
-        titulo.pack(pady=(30, 40))
+        titulo.pack(
+            pady=(30, 40),
+        )
 
         botoes = [
             "Dashboard",
@@ -39,6 +45,7 @@ class MenuLateral(ctk.CTkFrame):
             "Turmas",
             "Componentes",
             "Atribuições",
+            "Lotações",
             "Disponibilidades",
             "Restrições",
             "Horários",
@@ -58,6 +65,8 @@ class MenuLateral(ctk.CTkFrame):
                 width=190,
             )
 
-            botao.pack(pady=6)
+            botao.pack(
+                pady=6,
+            )
 
             self.botoes[texto] = botao
