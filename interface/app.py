@@ -107,6 +107,8 @@ class MentivaApp(ctk.CTk):
             )
         )
 
+        print("Botão Lotações configurado:", self.menu.botoes["Lotações"].cget("state"))
+
         self.menu.botoes["Restrições"].configure(
             command=lambda: self.abrir_pagina(
                 RestricoesPage,
@@ -158,6 +160,18 @@ class MentivaApp(ctk.CTk):
         )
 
         return self.grades_atuais
+
+    def abrir_visualizacao(
+        self,
+    ) -> None:
+        """
+        Abre a página de visualização utilizando
+        as grades atualmente armazenadas.
+        """
+
+        self.abrir_pagina(
+            VisualizacaoPage,
+        )
 
     def abrir_pagina(
         self,

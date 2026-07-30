@@ -14,6 +14,9 @@ from interface.tema import COR_TEXTO
 from services import ProfessorService
 from services import TurmaService
 
+from interface.componentes.dialog_progresso import (
+    DialogProgresso,
+)
 
 class LotacoesPage(ctk.CTkFrame):
     """
@@ -47,6 +50,8 @@ class LotacoesPage(ctk.CTkFrame):
             str,
             dict[str, object],
         ] = {}
+
+        self._modo_visualizacao = ctk.StringVar(value="turma")
 
         self.grid_columnconfigure(
             0,
@@ -163,7 +168,56 @@ class LotacoesPage(ctk.CTkFrame):
             weight=1,
         )
 
-        label_turma = ctk.CTkLabel(
+        modo = ctk.CTkFrame(
+            filtros,
+            fg_color="transparent",
+        )
+
+        modo.grid(
+            row=0,
+            column=0,
+            columnspan=6,
+            sticky="w",
+            padx=20,
+            pady=(12, 4),
+        )
+
+        ctk.CTkLabel(
+            modo,
+            text="Visualizar por:",
+            font=(
+                "Segoe UI",
+                13,
+                "bold",
+            ),
+        ).pack(
+            side="left",
+            padx=(0, 12),
+        )
+
+        ctk.CTkRadioButton(
+            modo,
+            text="Turma",
+            variable=self._modo_visualizacao,
+            value="turma",
+            command=self._alterar_modo,
+        ).pack(
+            side="left",
+            padx=6,
+        )
+
+        ctk.CTkRadioButton(
+            modo,
+            text="Professor",
+            variable=self._modo_visualizacao,
+            value="professor",
+            command=self._alterar_modo,
+        ).pack(
+            side="left",
+            padx=6,
+        )
+
+        self.label_turma = ctk.CTkLabel(
             filtros,
             text="Turma",
             font=(
@@ -173,8 +227,8 @@ class LotacoesPage(ctk.CTkFrame):
             ),
         )
 
-        label_turma.grid(
-            row=0,
+        self.label_turma.grid(
+            row=1,
             column=0,
             padx=(20, 8),
             pady=16,
@@ -189,13 +243,13 @@ class LotacoesPage(ctk.CTkFrame):
         )
 
         self.combo_turma.grid(
-            row=0,
+            row=1,
             column=1,
             padx=(0, 24),
             pady=16,
         )
 
-        label_professor = ctk.CTkLabel(
+        self.label_adicionar_professor = ctk.CTkLabel(
             filtros,
             text="Adicionar professor",
             font=(
@@ -205,8 +259,8 @@ class LotacoesPage(ctk.CTkFrame):
             ),
         )
 
-        label_professor.grid(
-            row=0,
+        self.label_adicionar_professor.grid(
+            row=1,
             column=2,
             padx=(0, 8),
             pady=16,
@@ -217,24 +271,25 @@ class LotacoesPage(ctk.CTkFrame):
             values=self._professores,
             width=240,
             state="readonly",
+            command=self._professor_alterado,
         )
 
         self.combo_professor.grid(
-            row=0,
+            row=1,
             column=3,
             padx=(0, 10),
             pady=16,
         )
 
-        botao_adicionar = ctk.CTkButton(
+        self.botao_adicionar = ctk.CTkButton(
             filtros,
             text="Adicionar",
             width=110,
             command=self._adicionar_professor,
         )
 
-        botao_adicionar.grid(
-            row=0,
+        self.botao_adicionar.grid(
+            row=1,
             column=5,
             padx=(10, 20),
             pady=16,
@@ -361,6 +416,21 @@ class LotacoesPage(ctk.CTkFrame):
             weight=1,
         )
 
+        self.frame_professor = ctk.CTkFrame(
+            self.frame_conteudo,
+            corner_radius=6,
+        )
+
+        self.frame_professor.grid(
+            row=1,
+            column=0,
+            sticky="nsew",
+            padx=14,
+            pady=(0, 14),
+        )
+
+        self.frame_professor.grid_remove()
+
     def _criar_rodape(
         self,
     ) -> None:
@@ -459,6 +529,25 @@ class LotacoesPage(ctk.CTkFrame):
 
         self._carregar_lotacoes(turma)
 
+    def _professor_alterado(
+    self,
+    professor: str,
+) -> None:
+        """
+        Atualiza a consulta quando
+        o professor é alterado.
+        """
+
+        if (
+            self._modo_visualizacao.get()
+            != "professor"
+        ):
+            return
+
+        self._carregar_professor(
+            professor,
+        )
+
     def _carregar_lotacoes(
         self,
         turma: str,
@@ -485,8 +574,9 @@ class LotacoesPage(ctk.CTkFrame):
 
         for lotacao in lotacoes:
             self._criar_linha(
-                professor=lotacao.professor,
+                descricao=lotacao.professor,
                 quantidade=lotacao.quantidade,
+                permitir_remocao=True,
             )
 
         self._atualizar_total()
@@ -505,14 +595,15 @@ class LotacoesPage(ctk.CTkFrame):
 
     def _criar_linha(
         self,
-        professor: str,
+        descricao: str,
         quantidade: int,
+        permitir_remocao: bool = True,
     ) -> None:
         """
         Cria uma linha editável de lotação.
         """
 
-        if professor in self._linhas:
+        if descricao in self._linhas:
             return
 
         linha = ctk.CTkFrame(
@@ -531,9 +622,9 @@ class LotacoesPage(ctk.CTkFrame):
             weight=1,
         )
 
-        label_professor = ctk.CTkLabel(
+        label_descricao = ctk.CTkLabel(
             linha,
-            text=professor,
+            text=descricao,
             anchor="w",
             font=(
                 "Segoe UI",
@@ -541,7 +632,15 @@ class LotacoesPage(ctk.CTkFrame):
             ),
         )
 
-        label_professor.grid(
+        label_descricao.grid(
+            row=0,
+            column=0,
+            sticky="ew",
+            padx=14,
+            pady=8,
+        )
+
+        self.label_adicionar_professor.grid(
             row=0,
             column=0,
             sticky="ew",
@@ -572,23 +671,25 @@ class LotacoesPage(ctk.CTkFrame):
             lambda _evento: self._atualizar_total(),
         )
 
-        botao_remover = ctk.CTkButton(
-            linha,
-            text="Remover",
-            width=90,
-            fg_color="#C62828",
-            hover_color="#A61F1F",
-            command=lambda nome=professor: (self._remover_professor(nome)),
-        )
+        if permitir_remocao:
 
-        botao_remover.grid(
-            row=0,
-            column=2,
-            padx=(8, 14),
-            pady=8,
-        )
+            botao_remover = ctk.CTkButton(
+                linha,
+                text="Remover",
+                width=90,
+                fg_color="#C62828",
+                hover_color="#A61F1F",
+                command=lambda nome=descricao: self._remover_professor(nome),
+            )
 
-        self._linhas[professor] = {
+            botao_remover.grid(
+                row=0,
+                column=2,
+                padx=(8, 14),
+                pady=8,
+            )
+
+        self._linhas[descricao] = {
             "frame": linha,
             "entry": entry_quantidade,
         }
@@ -617,8 +718,8 @@ class LotacoesPage(ctk.CTkFrame):
             return
 
         self._criar_linha(
-            professor=professor,
-            quantidade=1,
+            descricao=...,
+            quantidade=...,
         )
 
         self._atualizar_total()
@@ -823,10 +924,16 @@ class LotacoesPage(ctk.CTkFrame):
 
             self._carregar_lotacoes(turma)
 
-            messagebox.showinfo(
-                "Lotações",
-                (f"As lotações da turma {turma} " "foram salvas com sucesso."),
+            gerar = messagebox.askyesno(
+                "Lotações salvas",
+                (
+                    "As lotações foram salvas com sucesso.\n\n"
+                    "Deseja gerar um novo horário agora?"
+                ),
             )
+
+            if gerar:
+                self._gerar_horario()
 
         except ValueError as erro:
             messagebox.showerror(
@@ -839,3 +946,150 @@ class LotacoesPage(ctk.CTkFrame):
                 "Lotações",
                 ("Não foi possível salvar as " f"lotações.\n\n{erro}"),
             )
+
+    def _gerar_horario(self) -> None:
+        """
+        Gera um novo horário e abre
+        automaticamente a visualização.
+        """
+
+        try:
+
+            aplicativo = self.winfo_toplevel()
+
+            if not hasattr(
+                aplicativo,
+                "gerar_novo_horario",
+            ):
+                raise RuntimeError(
+                    "A janela principal não possui o método "
+                    "de geração de horários."
+                )
+
+            if not hasattr(
+                aplicativo,
+                "abrir_visualizacao",
+            ):
+                raise RuntimeError(
+                    "A janela principal não possui o método "
+                    "de abertura da visualização."
+                )
+
+            aplicativo.gerar_novo_horario()
+
+            messagebox.showinfo(
+                "Horário gerado",
+                (
+                    "O novo horário foi gerado com sucesso.\n\n"
+                    "A visualização será aberta agora."
+                ),
+            )
+
+            aplicativo.abrir_visualizacao()
+
+        except Exception as erro:
+
+            messagebox.showerror(
+                "Erro na geração",
+                (
+                    "Não foi possível gerar o novo horário."
+                    f"\n\n{erro}"
+                ),
+            )
+
+    def _alterar_modo(
+        self,
+    ) -> None:
+        """
+        Alterna entre os modos de visualização.
+        """
+
+        modo = self._modo_visualizacao.get()
+
+        if modo == "turma":
+
+            self.combo_turma.configure(
+                state="readonly",
+            )
+
+            self.combo_professor.configure(
+                state="readonly",
+            )
+
+            self.botao_adicionar.configure(
+                state="normal",
+            )
+
+            self.label_turma.configure(
+                text="Turma",
+            )
+
+            turma = self.combo_turma.get()
+
+            if turma:
+                self._carregar_lotacoes(
+                    turma,
+                )
+
+            return
+
+        self.combo_turma.configure(
+            state="disabled",
+        )
+
+        self.combo_professor.configure(
+            state="readonly",
+        )
+
+        self.botao_adicionar.configure(
+            state="disabled",
+        )
+
+        self.label_turma.configure(
+            text="Professor",
+        )
+
+        professor = self.combo_professor.get()
+
+        if professor:
+            self._carregar_professor(
+                professor,
+            )
+
+    def _carregar_professor(
+        self,
+        professor: str,
+    ) -> None:
+        """
+        Carrega a distribuição de aulas
+        de um professor.
+        """
+
+        self._limpar_linhas()
+
+        try:
+
+            lotacoes = (
+                self._controller.listar_por_professor(
+                    professor,
+                )
+            )
+
+        except ValueError as erro:
+
+            messagebox.showerror(
+                "Professor",
+                str(erro),
+            )
+
+            return
+
+        for lotacao in lotacoes:
+
+            self._criar_linha(
+                descricao=lotacao.turma,
+                quantidade=lotacao.quantidade,
+                permitir_remocao=False,
+            )
+
+        self._atualizar_total()
