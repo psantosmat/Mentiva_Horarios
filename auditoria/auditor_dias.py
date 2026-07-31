@@ -33,9 +33,12 @@ class AuditorDias(AuditorBase):
 
             if capacidade < carga:
                 resultado.adicionar_erro(
-                    f"{professor}: capacidade semanal "
-                    f"({capacidade}) inferior à carga "
-                    f"({carga})."
+                    "Capacidade semanal insuficiente",
+                    (
+                        f"O professor '{professor}' possui capacidade "
+                        f"máxima de {capacidade} aulas por semana, "
+                        f"mas sua carga cadastrada é de {carga} aulas."
+                    ),
                 )
 
         return resultado

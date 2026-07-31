@@ -640,14 +640,7 @@ class LotacoesPage(ctk.CTkFrame):
             pady=8,
         )
 
-        self.label_adicionar_professor.grid(
-            row=0,
-            column=0,
-            sticky="ew",
-            padx=14,
-            pady=8,
-        )
-
+        
         entry_quantidade = ctk.CTkEntry(
             linha,
             width=90,
@@ -718,8 +711,8 @@ class LotacoesPage(ctk.CTkFrame):
             return
 
         self._criar_linha(
-            descricao=...,
-            quantidade=...,
+            descricao=professor,
+            quantidade=1,
         )
 
         self._atualizar_total()

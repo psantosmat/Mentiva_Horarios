@@ -32,9 +32,12 @@ class AuditorDisponibilidade(AuditorBase):
             if len(horarios) < carga:
 
                 resultado.adicionar_erro(
-                    f"{professor}: possui apenas "
-                    f"{len(horarios)} horários "
-                    f"para cumprir {carga} aulas."
+                    "Disponibilidade insuficiente",
+                    (
+                        f"O professor '{professor}' possui apenas "
+                        f"{len(horarios)} horários disponíveis, "
+                        f"mas necessita de {carga} aulas semanais."
+                    ),
                 )
 
         return resultado

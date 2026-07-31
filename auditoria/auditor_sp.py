@@ -25,12 +25,14 @@ class AuditorSP(AuditorBase):
 
             horarios = consulta.horarios_sp(professor)
 
-            if not horarios:
-                continue
-
             if len(horarios) == 0:
+
                 resultado.adicionar_erro(
-                    f"{professor}: não possui horários disponíveis no SP."
+                    "Sem disponibilidade em SP",
+                    (
+                        f"O professor '{professor}' não possui "
+                        "nenhum horário disponível no período SP."
+                    ),
                 )
 
         return resultado

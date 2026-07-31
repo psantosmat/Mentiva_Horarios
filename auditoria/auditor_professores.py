@@ -12,11 +12,10 @@ class AuditorProfessores(AuditorBase):
     """
 
     @property
-    def nome(self):
+    def nome(self) -> str:
         return "Professores"
 
-    def auditar(self):
-
+    def auditar(self) -> AuditoriaResultado:
         resultado = AuditoriaResultado(self.nome)
 
         professores = self.contexto.professores
@@ -25,7 +24,13 @@ class AuditorProfessores(AuditorBase):
 
             if carga <= 0:
                 resultado.adicionar_erro(
-                    f"{professor}: carga horária inválida ({carga})."
+                    "Carga horária inválida",
+                    (
+                        f"O professor '{professor}' possui "
+                        f"carga horária inválida ({carga})."
+                    ),
                 )
+
+        resultado.adicionar_info(f"Professores auditados: {len(professores)}.")
 
         return resultado
