@@ -148,7 +148,7 @@ class RestricoesPage(ctk.CTkFrame):
             pady=(0, 16),
         )
         self._card.grid_columnconfigure(0, weight=1)
-        self._card.grid_rowconfigure(2, weight=1)
+        self._card.grid_rowconfigure(2, weight=0)
 
         self._construir_seletor_professor()
         self._construir_legenda()
@@ -247,60 +247,75 @@ class RestricoesPage(ctk.CTkFrame):
     def _construir_grade(self) -> None:
         """
         Cria a grade semanal de disponibilidade.
+
+        As aulas são exibidas nas linhas e os dias
+        da semana nas colunas.
         """
 
-        container = ctk.CTkScrollableFrame(
+        container = ctk.CTkFrame(
             self._card,
             fg_color="transparent",
             corner_radius=0,
         )
+
         container.grid(
             row=2,
             column=0,
             sticky="nsew",
             padx=24,
-            pady=(0, 22),
+            pady=(0, 14),
         )
 
-        container.grid_columnconfigure(0, weight=1)
+        container.grid_columnconfigure(
+            0,
+            weight=1,
+        )
 
         grade = ctk.CTkFrame(
             container,
             fg_color=COR_BORDA,
-            corner_radius=10,
+            corner_radius=8,
         )
+
         grade.grid(
             row=0,
             column=0,
             sticky="nsew",
         )
 
+        # Coluna das aulas.
         grade.grid_columnconfigure(
             0,
-            weight=2,
-            minsize=150,
+            weight=1,
+            minsize=90,
         )
 
-        for coluna in range(1, QUANTIDADE_AULAS + 1):
+        # Colunas dos dias da semana.
+        for indice_dia in range(
+            1,
+            len(DIAS_SEMANA) + 1,
+        ):
             grade.grid_columnconfigure(
-                coluna,
+                indice_dia,
                 weight=1,
-                minsize=90,
+                minsize=105,
             )
 
-        cabecalho_dia = ctk.CTkLabel(
+        # Cabeçalho Aula.
+        cabecalho_aula = ctk.CTkLabel(
             grade,
-            text="Dia",
+            text="Aula",
             fg_color="#E9EEF2",
             text_color=COR_TEXTO,
             font=ctk.CTkFont(
-                size=13,
+                size=12,
                 weight="bold",
             ),
-            height=46,
+            height=34,
             corner_radius=0,
         )
-        cabecalho_dia.grid(
+
+        cabecalho_aula.grid(
             row=0,
             column=0,
             sticky="nsew",
@@ -308,107 +323,139 @@ class RestricoesPage(ctk.CTkFrame):
             pady=1,
         )
 
-        for numero_aula in range(
-            1,
-            QUANTIDADE_AULAS + 1,
-        ):
-            cabecalho = ctk.CTkLabel(
-                grade,
-                text=f"{numero_aula}ª aula",
-                fg_color="#E9EEF2",
-                text_color=COR_TEXTO,
-                font=ctk.CTkFont(
-                    size=13,
-                    weight="bold",
-                ),
-                height=46,
-                corner_radius=0,
-            )
-            cabecalho.grid(
-                row=0,
-                column=numero_aula,
-                sticky="nsew",
-                padx=(1, 0),
-                pady=1,
-            )
-
+        # Cabeçalhos dos dias.
         for indice_dia, (
-            codigo_dia,
+            _codigo_dia,
             nome_dia,
         ) in enumerate(
             DIAS_SEMANA,
             start=1,
         ):
-            label_dia = ctk.CTkLabel(
+            cabecalho_dia = ctk.CTkLabel(
                 grade,
                 text=nome_dia,
+                fg_color="#E9EEF2",
+                text_color=COR_TEXTO,
+                font=ctk.CTkFont(
+                    size=12,
+                    weight="bold",
+                ),
+                height=34,
+                corner_radius=0,
+            )
+
+            cabecalho_dia.grid(
+                row=0,
+                column=indice_dia,
+                sticky="nsew",
+                padx=(1, 0),
+                pady=1,
+            )
+
+        # Linhas das aulas.
+        for numero_aula in range(
+            1,
+            QUANTIDADE_AULAS + 1,
+        ):
+            label_aula = ctk.CTkLabel(
+                grade,
+                text=f"{numero_aula}ª aula",
                 fg_color=COR_CARD,
                 text_color=COR_TEXTO,
                 font=ctk.CTkFont(
-                    size=13,
+                    size=12,
                     weight="bold",
                 ),
-                height=58,
-                anchor="w",
+                height=42,
+                anchor="center",
             )
-            label_dia.grid(
-                row=indice_dia,
+
+            label_aula.grid(
+                row=numero_aula,
                 column=0,
                 sticky="nsew",
                 padx=(1, 0),
                 pady=(0, 1),
             )
 
-            for numero_aula in range(
-                1,
-                QUANTIDADE_AULAS + 1,
+            for indice_dia, (
+                codigo_dia,
+                _nome_dia,
+            ) in enumerate(
+                DIAS_SEMANA,
+                start=1,
             ):
-                variavel = ctk.BooleanVar(value=True)
+                variavel = ctk.BooleanVar(
+                    value=True,
+                )
 
-                self._variaveis_grade[(codigo_dia, numero_aula)] = variavel
+                self._variaveis_grade[
+                    (
+                        codigo_dia,
+                        numero_aula,
+                    )
+                ] = variavel
 
                 celula = ctk.CTkFrame(
                     grade,
                     fg_color=COR_CARD,
                     corner_radius=0,
-                    height=58,
+                    height=42,
                 )
+
                 celula.grid(
-                    row=indice_dia,
-                    column=numero_aula,
+                    row=numero_aula,
+                    column=indice_dia,
                     sticky="nsew",
                     padx=(1, 0),
                     pady=(0, 1),
                 )
+
                 celula.grid_propagate(False)
-                celula.grid_columnconfigure(0, weight=1)
-                celula.grid_rowconfigure(0, weight=1)
+
+                celula.grid_columnconfigure(
+                    0,
+                    weight=1,
+                )
+
+                celula.grid_rowconfigure(
+                    0,
+                    weight=1,
+                )
 
                 checkbox = ctk.CTkCheckBox(
                     celula,
                     text="",
                     variable=variavel,
-                    width=24,
-                    checkbox_width=24,
-                    checkbox_height=24,
+                    width=22,
+                    checkbox_width=22,
+                    checkbox_height=22,
                     border_width=2,
                     fg_color=COR_SUCESSO,
                     hover_color=COR_PRIMARIA,
                     border_color=COR_TEXTO_SECUNDARIO,
                     state="disabled",
-                    command=lambda dia=codigo_dia, aula=numero_aula: (
+                    command=(
+                        lambda dia=codigo_dia,
+                        aula=numero_aula:
                         self._atualizar_cor_celula(
                             dia,
                             aula,
                         )
                     ),
                 )
+
                 checkbox.grid(
                     row=0,
                     column=0,
                 )
 
-                self._checkboxes_grade[(codigo_dia, numero_aula)] = checkbox
+                self._checkboxes_grade[
+                    (
+                        codigo_dia,
+                        numero_aula,
+                    )
+                ] = checkbox
 
         self._grade_frame = grade
 

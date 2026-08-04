@@ -26,11 +26,27 @@ class MentivaApp(ctk.CTk):
 
         super().__init__()
 
+        print("PASSOU 1")
+
         configurar_tema()
+
+        print("PASSOU 2")
 
         self.title("Mentiva Horários")
 
         self.geometry("1400x850")
+
+        print("PASSOU 3")
+
+        self.update_idletasks()
+
+        self.deiconify()
+        self.lift()
+
+        self.after(
+            200,
+            self._forcar_janela_visivel,
+        )
 
         self.minsize(
             1200,
@@ -73,6 +89,8 @@ class MentivaApp(ctk.CTk):
             column=1,
             sticky="nsew",
         )
+
+        print("PASSOU 4")
 
         self._configurar_menu()
 
@@ -131,6 +149,31 @@ class MentivaApp(ctk.CTk):
             command=lambda: self.abrir_pagina(
                 ExportacaoPage,
             )
+        )
+
+    def _forcar_janela_visivel(
+        self,
+    ) -> None:
+        """
+        Garante que a janela principal fique
+        visível e em primeiro plano.
+        """
+
+        self.deiconify()
+        self.lift()
+        self.focus_force()
+
+        self.attributes(
+            "-topmost",
+            True,
+        )
+
+        self.after(
+            500,
+            lambda: self.attributes(
+                "-topmost",
+                False,
+            ),
         )
 
     def gerar_novo_horario(
